@@ -2079,7 +2079,7 @@ do
         createTreadmillToggle(item.name, item.cf)
     end
 end
-Tabs.ZeroDegrees = Tabs.PlayerSection:Tab({ Title = "Zero Degrees健身房", Icon = "snowflake" })
+Tabs.ZeroDegrees = Tabs.PlayerSection:Tab({ Title = "零度健身房", Icon = "snowflake" })
 do
     local Tab = Tabs.ZeroDegrees
     local function createMachineToggle(name, cf, machineName)
@@ -2177,42 +2177,42 @@ do
         })
     end
     local liftFuncs = {
-        { name = "Zero Degrees Bar Lift 1(100千)", cf = CFrame.new(-5374.86719, 46.8623886, 10321.7617, -9.46027002e-13, 4.17792769e-08, 1, -1.47090055e-12, 1, -4.17792769e-08, -1, -1.47090066e-12, -9.46027002e-13) },
+        { name = "零度酒吧升降机1(100千)", cf = CFrame.new(-5374.86719, 46.8623886, 10321.7617, -9.46027002e-13, 4.17792769e-08, 1, -1.47090055e-12, 1, -4.17792769e-08, -1, -1.47090066e-12, -9.46027002e-13) },
     }
     for idx, item in ipairs(liftFuncs) do
         createMachineToggle(item.name, item.cf, "Deadlift")
     end
     local benchFuncs = {
-        { name = "①Zero Degrees Bench 3(25千)", cf = CFrame.new(-5355.4917, 79.8146439, 10132.5752, 0.125147, 2.36685e-08, -0.992138207, -5.17586969e-08, 1, 1.73272792e-08, 0.992138207, 4.91833241e-08, 0.125147) },
-        { name = "②Zero Degrees Bench 2(50千)", cf = CFrame.new(-5156.27051, 89.7790527, 10136.9902, 0.189251676, -6.90230948e-08, -0.981928587, -2.74308505e-08, 1, -7.55802674e-08, 0.981928587, 4.1238831e-08, 0.189251676) },
-        { name = "③Zero Degrees Bench 1(100千)", cf = CFrame.new(-4901.84521, 103.727707, 10146.2598, -0.624886155, -8.30325817e-08, -0.780715883, -1.88251814e-08, 1, -9.12867151e-08, 0.780715883, -4.23466844e-08, -0.624886155) },
+        { name = "①零度长椅3(25千)", cf = CFrame.new(-5355.4917, 79.8146439, 10132.5752, 0.125147, 2.36685e-08, -0.992138207, -5.17586969e-08, 1, 1.73272792e-08, 0.992138207, 4.91833241e-08, 0.125147) },
+        { name = "②零度长椅2(50千)", cf = CFrame.new(-5156.27051, 89.7790527, 10136.9902, 0.189251676, -6.90230948e-08, -0.981928587, -2.74308505e-08, 1, -7.55802674e-08, 0.981928587, 4.1238831e-08, 0.189251676) },
+        { name = "③零度长椅1(100千)", cf = CFrame.new(-4901.84521, 103.727707, 10146.2598, -0.624886155, -8.30325817e-08, -0.780715883, -1.88251814e-08, 1, -9.12867151e-08, 0.780715883, -4.23466844e-08, -0.624886155) },
     }
     for idx, item in ipairs(benchFuncs) do
         createMachineToggle(item.name, item.cf, "Bench Press")
     end
     local squatFuncs = {
-        { name = "①Zero Degrees Squat 1(50千)", cf = CFrame.new(-5304.27734, 46.8623886, 11121.1963, 1, -2.82783486e-09, 4.41309478e-09, 2.82783463e-09, 1, 6.50564402e-09, -4.41309478e-09, -6.50564402e-09, 1) },
-        { name = "②Zero Degrees Squat 2(125千)", cf = CFrame.new(-5099.27734, 46.8623886, 11096.1963, 1, -7.22851201e-09, 1.86739202e-09, 7.22851201e-09, 1, -5.82249271e-09, -1.86739202e-09, 5.82249271e-09, 1) },
+        { name = "①零度深蹲1(50千)", cf = CFrame.new(-5304.27734, 46.8623886, 11121.1963, 1, -2.82783486e-09, 4.41309478e-09, 2.82783463e-09, 1, 6.50564402e-09, -4.41309478e-09, -6.50564402e-09, 1) },
+        { name = "②零度深蹲2(125千)", cf = CFrame.new(-5099.27734, 46.8623886, 11096.1963, 1, -7.22851201e-09, 1.86739202e-09, 7.22851201e-09, 1, -5.82249271e-09, -1.86739202e-09, 5.82249271e-09, 1) },
     }
     for idx, item in ipairs(squatFuncs) do
         createMachineToggle(item.name, item.cf, "Squat Rack")
     end
     local throwFuncs = {
-        { name = "Zero Degrees Boulder 1(75千)", cf = CFrame.new(-5338.5918, 46.8623886, 10909.6543, -0.208028123, 0, 0.97812283, 0, 1, 0, -0.97812283, 0, -0.208028123) },
+        { name = "零度巨石1(75千)", cf = CFrame.new(-5338.5918, 46.8623886, 10909.6543, -0.208028123, 0, 0.97812283, 0, 1, 0, -0.97812283, 0, -0.208028123) },
     }
     for idx, item in ipairs(throwFuncs) do
         createMachineToggle(item.name, item.cf, "Deadlift")
     end
     local treadmillFuncs = {
-        { name = "Zero Degrees Treadmill(20千)", cf = CFrame.new(-4856.16455, 71.6982422, 11097.5498, -0.99957341, -1.27177096e-08, -0.029207157, -1.31515803e-08, 1, 1.46628665e-08, 0.029207157, 1.50407313e-08, -0.99957341) },
+        { name = "零度跑步机(20千)", cf = CFrame.new(-4856.16455, 71.6982422, 11097.5498, -0.99957341, -1.27177096e-08, -0.029207157, -1.31515803e-08, 1, 1.46628665e-08, 0.029207157, 1.50407313e-08, -0.99957341) },
     }
     for idx, item in ipairs(treadmillFuncs) do
         createTreadmillToggle(item.name, item.cf)
     end
 end
-Tabs.AlienGym = Tabs.PlayerSection:Tab({ Title = "外星人健身房", Icon = "atom" })
+Tabs.Christmas = Tabs.PlayerSection:Tab({ Title = "圣诞健身房", Icon = "snowflake" })
 do
-    local Tab = Tabs.AlienGym
+    local Tab = Tabs.Christmas
     local function createMachineToggle(name, cf, machineName)
         local active = false
         Tab:Toggle({
@@ -2307,39 +2307,34 @@ do
             end
         })
     end
-    local liftFuncs = {
-        { name = "①外星酒吧电梯 1(250千)", cf = CFrame.new(-2216.64966, 52.8168793, -11220.4893, 0, 1.08151323e-34, 1, 1.05647555e-36, 1, -1.08151323e-34, -1, 1.05647555e-36, -0) },
-        { name = "②外星酒吧电梯 2(250千)", cf = CFrame.new(-2154.71094, 52.8190193, -11332.9111, 0.819254875, -1.80857954e-12, 0.573429585, 5.89915486e-13, 1, 2.31116168e-12, -0.573429585, -1.55515542e-12, 0.819254875) },
-    }
-    for idx, item in ipairs(liftFuncs) do
-        createMachineToggle(item.name, item.cf, "Deadlift")
-    end
     local benchFuncs = {
-        { name = "①外星长椅 1(62.5千)", cf = CFrame.new(-2216.94458, 84.1581802, -10754.709, 0.92403996, 7.25476923e-08, -0.382295877, -8.12139191e-08, 1, -6.53215571e-09, 0.382295877, 3.70837192e-08, 0.92403996) },
-        { name = "②外星长椅 2(125千)", cf = CFrame.new(-2167.18823, 84.1529388, -10644.1904, 0.895121992, -5.35230393e-09, -0.445821285, -3.76645826e-09, 1, -1.95678052e-08, 0.445821285, 1.919474e-08, 0.895121992) },
-        { name = "③外星长椅 3(250千)", cf = CFrame.new(-2046.31384, 84.1483078, -10616.2412, 0.48175174, -6.34214956e-08, -0.876307726, 9.53984127e-08, 1, -1.99280912e-08, 0.876307726, -7.3997974e-08, 0.48175174) },
+        { name = "圣诞长椅1", cf = CFrame.new(-20452.957, 183.442749, -18876.127, 0.358377695, -5.03519324e-08, -0.933576703, 2.43134436e-11, 1, -5.39251026e-08, 0.933576703, 1.93028544e-08, 0.358377695) },
+        { name = "圣诞长椅2", cf = CFrame.new(-20343.084, 183.443726, -18706.9199, 0.707142949, -2.15810534e-08, -0.707070589, -1.26541373e-08, 1, -4.31772129e-08, 0.707070589, 3.94798292e-08, 0.707142949) },
+        { name = "圣诞长椅3", cf = CFrame.new(-20173.877, 183.443512, -18597.0371, 0.933588386, -3.29277867e-08, -0.358347178, 4.59719054e-08, 1, 2.78809278e-08, 0.358347178, -4.25032134e-08, 0.933588386) },
     }
     for idx, item in ipairs(benchFuncs) do
         createMachineToggle(item.name, item.cf, "Bench Press")
     end
-    local squatFuncs = {
-        { name = "①外星人深蹲 1(125千)", cf = CFrame.new(-1603.33679, 52.8019028, -11326.9961, -0.998595417, 0, -0.0529830977, 0, 1, 0, 0.0529830977, 0, -0.998595417) },
-        { name = "②外星人深蹲 2(125千)", cf = CFrame.new(-1511.64111, 52.7975121, -11282.3213, -0.68245542, -8.24743935e-08, 0.730927229, -8.24999944e-08, 1, 3.58063339e-08, -0.730927229, -3.58652628e-08, -0.68245542) },
-        { name = "③外星人深蹲 3(312.5千)", cf = CFrame.new(-1490.97559, 52.7935524, -11188.7051, 0.374024808, 1.48040264e-08, 0.927418709, 1.48072532e-08, 1, -2.19343281e-08, -0.927418709, 2.19365059e-08, 0.374024808) },
-    }
-    for idx, item in ipairs(squatFuncs) do
-        createMachineToggle(item.name, item.cf, "Squat Rack")
-    end
     local throwFuncs = {
-        { name = "外星巨石(187.5千)", cf = CFrame.new(-2061.31763, 52.8154984, -11314.2607, 0.86607182, 0, -0.499919623, 0, 1, 0, 0.499919623, 0, 0.86607182) },
+        { name = "圣诞巨石1", cf = CFrame.new(-19841.8887, 147.42276, -19461.8965, 0.933898389, 0, -0.357538491, 0, 1, 0, 0.357538491, 0, 0.933898389) },
+        { name = "圣诞巨石2", cf = CFrame.new(-19688.0234, 147.422668, -19361.9766, 0.709057391, 0, -0.705150723, 0, 1, 0, 0.705150723, 0, 0.709057391) },
+        { name = "圣诞巨石3", cf = CFrame.new(-19590.1914, 147.5121, -19207.2676, 0.361675739, -0.00365620432, -0.932296813, 2.16491972e-05, 0.999992371, -0.00391328847, 0.932303965, 0.001395158, 0.361673057) },
     }
     for idx, item in ipairs(throwFuncs) do
         createMachineToggle(item.name, item.cf, "Deadlift")
     end
+    local pullupFuncs = {
+        { name = "圣诞引体1", cf = CFrame.new(-19528.541, 147.422638, -18869.0234, -0.358377814, 0, -0.933576643, 0, 1, 0, 0.933576643, 0, -0.358377814) },
+        { name = "圣诞引体2", cf = CFrame.new(-19642.9102, 147.422638, -18692.9102, -0.707134247, 0, -0.707079291, 0, 1, 0, 0.707079291, 0, -0.707134247) },
+        { name = "圣诞引体3", cf = CFrame.new(-19819.0234, 147.422699, -18578.541, -0.933587551, 0, -0.358349413, 0, 1, 0, 0.358349413, 0, -0.933587551) },
+    }
+    for idx, item in ipairs(pullupFuncs) do
+        createMachineToggle(item.name, item.cf, "Legends Pullup")
+    end
     local treadmillFuncs = {
-        { name = "①外星跑步机 1(50千)", cf = CFrame.new(-1601.46338, 64.8113708, -10615.1094, -0.988528371, 9.56467261e-09, -0.151035443, 1.19025749e-08, 1, -1.45751242e-08, 0.151035443, -1.62056342e-08, -0.988528371) },
-        { name = "②外星跑步机 2(50千)", cf = CFrame.new(-1504.79492, 64.8083801, -10650.293, -0.846906245, 9.68903446e-09, -0.531742275, 1.30727233e-08, 1, -2.59963584e-09, 0.531742275, -9.15296727e-09, -0.846906245) },
-        { name = "③外星跑步机 3(50千)", cf = CFrame.new(-1459.31921, 64.8118591, -10757.8213, -0.0198461544, 2.89750474e-10, -0.999803066, 6.76230405e-10, 1, 2.7638436e-10, 0.999803066, -6.70612066e-10, -0.0198461544) },
+        { name = "圣诞跑步机1", cf = CFrame.new(-20178.3828, 157.551346, -19515.0508, 0.943888843, -1.76586408e-08, 0.330263317, 3.78060161e-09, 1, 4.26634514e-08, -0.330263317, -3.90209642e-08, 0.943888843) },
+        { name = "圣诞跑步机2", cf = CFrame.new(-20356.9336, 157.551346, -19408.8867, 0.705150723, -0, 0.70905745, 0, 1, 0, -0.70905745, 0, 0.705150723) },
+        { name = "圣诞跑步机3", cf = CFrame.new(-20475.291, 157.551346, -19232.791, 0.374753445, -9.97312439e-21, 0.9271245, 4.26018405e-18, 1, -1.71125398e-18, -0.9271245, 4.59101908e-18, 0.374753445) },
     }
     for idx, item in ipairs(treadmillFuncs) do
         createTreadmillToggle(item.name, item.cf)
@@ -3467,7 +3462,7 @@ do
         { title = "肌肉之王山", dur = 5000000,  get = function() return findRockNormal("Muscle King Mountain") end },
         { title = "古代丛林岩石",       dur = 10000000, get = function() return findRockNormal("Ancient Jungle Rock")  end },
         { title = "工业丛林岩石", dur = 15000000, get = function() return findRockNormal("Industrial Jungle Rock") end },
-        { title = "Glacial Rock", dur = 20000000, get = function() return findRockNormal("Glacial Rock") end },
+        { title = "冰川之石", dur = 20000000, get = function() return findRockNormal("Glacial Rock") end },
     }
     local normalRockMap = {}
     local normalRockNames = {}
@@ -3578,7 +3573,7 @@ do
         { title = "肌肉之王山", dur = 5000000,  tp = Vector3.new(-9042, 9, -6064),   get = function() return findRockTp("Muscle King Mountain") end },
         { title = "古代丛林岩石",       dur = 10000000, tp = Vector3.new(-7537, 4, 2980),    get = function() return findRockTp("Ancient Jungle Rock")  end },
         { title = "工业丛林岩石", dur = 15000000, tp = Vector3.new(-4548.21191, 59.8647804, 5461.26953), get = function() return findRockTp("Industrial Jungle Rock") end },
-        { title = "Glacial Rock", dur = 20000000, tp = Vector3.new(-4450.43994, 46.8623886, 11140.0986), get = function() return findRockTp("Glacial Rock") end },
+        { title = "冰川之石", dur = 20000000, tp = Vector3.new(-4450.43994, 46.8623886, 11140.0986), get = function() return findRockTp("Glacial Rock") end },
     }
     local tpRockMap = {}
     local tpRockNames = {}
@@ -3945,26 +3940,40 @@ do
     end
     local function getTouchTargets(entry)
         local targets = {}
+        local added = {}
+        local function addPart(p)
+            if p and p:IsA("BasePart") and not added[p] then
+                added[p] = true
+                table.insert(targets, p)
+            end
+        end
         local inst = entry.inst
-        if inst and inst:IsA("Model") then
-            local head = inst:FindFirstChild("Head")
-            if head and head:IsA("BasePart") then
-                table.insert(targets, head)
-            end
-            local hitbox = inst:FindFirstChild("BossDamageHitbox")
-            if hitbox and hitbox:IsA("BasePart") then
-                table.insert(targets, hitbox)
-            end
-        elseif inst and inst:IsA("BasePart") then
-            local container = inst.Parent
-            local hitbox = container and container:FindFirstChild("BossDamageHitbox")
-            if hitbox and hitbox:IsA("BasePart") then
-                table.insert(targets, hitbox)
+        if inst then
+            if inst:IsA("BasePart") then
+                addPart(inst)
+            elseif inst:IsA("Model") or inst:IsA("Folder") then
+                addPart(inst:FindFirstChild("BossDamageHitbox", true))
+                addPart(inst:FindFirstChild("Head", true))
+                if #targets == 0 then
+                    for _, d in ipairs(inst:GetDescendants()) do
+                        if d:IsA("BasePart") then
+                            local n = d.Name:lower()
+                            if n:find("hitbox") or n == "head" or n == "uppertorso" or n == "torso" or n == "humanoidrootpart" then
+                                addPart(d)
+                            end
+                        end
+                    end
+                end
+                if #targets == 0 then
+                    for _, d in ipairs(inst:GetDescendants()) do
+                        if d:IsA("BasePart") then
+                            addPart(d)
+                        end
+                    end
+                end
             end
         end
-        if entry.root and entry.root:IsA("BasePart") then
-            table.insert(targets, entry.root)
-        end
+        addPart(entry.root)
         return targets
     end
     local function autoPunch(char, humanoid, entry)
@@ -5222,164 +5231,243 @@ do
             end
         end
     })
-    local ALIEN_BOSS_NAME = "Alien Boss"
-    local ALIEN_CLAIM_CFRAME = CFrame.new(-1839.16821, 55.3670616, -10990.1895, -0.767357707, 1.31723397e-08, -0.641219258, -2.90020825e-08, 1, 5.52499166e-08, 0.641219258, 6.09931448e-08, -0.767357707)
-    local function getAlienBoss()
-        return workspace:FindFirstChild(ALIEN_BOSS_NAME)
-    end
-    local function tryClaimAlienReward()
-        local char, humanoid, root = getLocalCharacter()
-        if not char then
+    local CHRISTMAS_BOSSES = {
+        { key = "Cookie Crusher", label = "饼干粉碎器" },
+        { key = "Frostfang Yeti", label = "冰牙雪人" },
+        { key = "Peppermint Commander", label = "薄荷之王指挥官" },
+        { key = "Krampus Warlord", label = "克拉姆普斯战争领主" },
+        { key = "North Star Titan", label = "极之星泰坦" },
+    }
+    local christmasBossOffsets = {
+        ["Cookie Crusher"] = 0,
+        ["Frostfang Yeti"] = 0,
+        ["Peppermint Commander"] = 0,
+        ["Krampus Warlord"] = 0,
+        ["North Star Titan"] = 0,
+    }
+    local christmasBossCache = {}
+    local lastChristmasBossSearch = 0
+    local function refreshChristmasBossCache()
+        for _, entry in ipairs(CHRISTMAS_BOSSES) do
+            local direct = workspace:FindFirstChild(entry.key)
+            if direct then
+                christmasBossCache[entry.key] = direct
+            elseif christmasBossCache[entry.key] and not christmasBossCache[entry.key].Parent then
+                christmasBossCache[entry.key] = nil
+            end
+        end
+        if os.clock() - lastChristmasBossSearch < 0.5 then
             return
         end
-        root.CFrame = ALIEN_CLAIM_CFRAME
-        root.AssemblyLinearVelocity = Vector3.zero
-        root.AssemblyAngularVelocity = Vector3.zero
-        task.wait(0.3)
-        local prompts = {}
-        for _, obj in ipairs(workspace:GetDescendants()) do
-            if obj:IsA("ProximityPrompt") and obj.Enabled then
-                local part = obj.Parent
-                if part and part:IsA("BasePart") and (part.Position - ALIEN_CLAIM_CFRAME.Position).Magnitude < 40 then
-                    table.insert(prompts, obj)
+        lastChristmasBossSearch = os.clock()
+        for _, d in ipairs(workspace:GetDescendants()) do
+            if d:IsA("Model") or d:IsA("BasePart") or d:IsA("Folder") then
+                local nLow = d.Name:lower()
+                for _, entry in ipairs(CHRISTMAS_BOSSES) do
+                    if nLow == entry.key:lower() then
+                        christmasBossCache[entry.key] = d
+                    end
                 end
             end
         end
-        for _, prompt in ipairs(prompts) do
-            pcall(function()
-                fireproximityprompt(prompt)
-            end)
-            task.wait(0.1)
-        end
-        task.wait(0.5)
     end
-    local alienBossStatusPara = Tab:Paragraph({
-        Title = "外星头目状态",
+    local function findChristmasBossInst(key)
+        local direct = workspace:FindFirstChild(key)
+        if direct then
+            christmasBossCache[key] = direct
+            return direct
+        end
+        local cached = christmasBossCache[key]
+        if cached and cached.Parent then
+            return cached
+        end
+        refreshChristmasBossCache()
+        return christmasBossCache[key]
+    end
+    local function getChristmasBossAnchor(inst, humanoid)
+        if not inst then
+            return nil
+        end
+        if inst:IsA("BasePart") then
+            return inst
+        end
+        local head = inst:FindFirstChild("Head", true)
+        if not head then
+            for _, d in ipairs(inst:GetDescendants()) do
+                if d:IsA("BasePart") and d.Name:lower():find("head", 1, true) then
+                    head = d
+                    break
+                end
+            end
+        end
+        if head then
+            return head
+        end
+        if humanoid and humanoid.RootPart then
+            return humanoid.RootPart
+        end
+        return getRootPart(inst)
+    end
+    local function getChristmasBossInfo(key)
+        local inst = findChristmasBossInst(key)
+        if not inst then
+            return nil
+        end
+        local humanoid = inst:FindFirstChildOfClass("Humanoid")
+        if not humanoid and (inst:IsA("Model") or inst:IsA("Folder")) then
+            humanoid = inst:FindFirstChildWhichIsA("Humanoid", true)
+        end
+        if humanoid and humanoid.Health <= 0 then
+            return nil
+        end
+        local anchor = getChristmasBossAnchor(inst, humanoid)
+        if not anchor then
+            return nil
+        end
+        local hp = nil
+        local maxHp = nil
+        if humanoid then
+            hp = humanoid.Health
+            maxHp = humanoid.MaxHealth
+        end
+        return { inst = inst, root = anchor, anchor = anchor, key = key, hp = hp, maxHp = maxHp }
+    end
+    local function getChristmasTopCFrame(info)
+        if not info or not info.anchor then
+            return nil
+        end
+        local anchor = info.anchor
+        local offsetY = christmasBossOffsets[info.key] or 0
+        local baseY = anchor.Position.Y + anchor.Size.Y * 0.5
+        local targetPos = Vector3.new(anchor.Position.X, baseY + offsetY, anchor.Position.Z)
+        local look = anchor.CFrame.LookVector
+        local flatLook = Vector3.new(look.X, 0, look.Z)
+        if flatLook.Magnitude < 0.01 then
+            flatLook = Vector3.new(0, 0, 1)
+        end
+        flatLook = flatLook.Unit
+        local facePos = Vector3.new(targetPos.X + flatLook.X, targetPos.Y, targetPos.Z + flatLook.Z)
+        return CFrame.new(targetPos, facePos)
+    end
+    local christmasBossStatusPara = Tab:Paragraph({
+        Title = "限时头目状态",
         Desc = "检测中...",
     })
     task.spawn(function()
         while true do
             pcall(function()
-                if getAlienBoss() then
-                    alienBossStatusPara:SetDesc("外星头目 已出现！")
-                else
-                    alienBossStatusPara:SetDesc("当前地图未检测到Alien Boss")
+                refreshChristmasBossCache()
+                local lines = {}
+                for _, entry in ipairs(CHRISTMAS_BOSSES) do
+                    local info = getChristmasBossInfo(entry.key)
+                    local offset = christmasBossOffsets[entry.key] or 0
+                    local status = "不存在"
+                    if info then
+                        if info.hp and info.maxHp then
+                            status = "存在 血量:" .. math.floor(info.hp) .. "/" .. math.floor(info.maxHp)
+                        else
+                            status = "存在"
+                        end
+                    end
+                    table.insert(lines, entry.label .. ": " .. status .. " | 高度:" .. tostring(offset))
                 end
+                christmasBossStatusPara:SetDesc(table.concat(lines, "\n"))
             end)
             task.wait(0.5)
         end
     end)
-    local autoAlienBoss = false
-    local autoAlienBossThread = nil
-    Tab:Toggle({
-        Title = "自动击杀外星头目",
-        Default = false,
-        Callback = function(state)
-            autoAlienBoss = state
-            if autoAlienBossThread then
-                pcall(function()
-                    task.cancel(autoAlienBossThread)
-                end)
-                autoAlienBossThread = nil
+    local function createChristmasBossControls(entry)
+        local autoKill = false
+        local killThread = nil
+        Tab:Input({
+            Title = entry.label .. "高度",
+            Placeholder = "输入高度偏移",
+            Default = "0",
+            Callback = function(val)
+                local n = tonumber(val)
+                if n then
+                    christmasBossOffsets[entry.key] = n
+                end
             end
-            if state then
-                autoAlienBossThread = task.spawn(function()
-                    local lastChar = nil
-                    local respawnWaitUntil = 0
-                    local nextAttackTime = 0
-                    local hoverY = nil
-                    local lastBossCount = 0
-                    local needsClaim = false
-                    local claimStartTime = 0
-                    while autoAlienBoss do
-                        local now = os.clock()
-                        pcall(function()
-                            local char, humanoid, root = getLocalCharacter()
-                            if char then
-                                if char ~= lastChar then
-                                    local firstActivation = (lastChar == nil)
-                                    lastChar = char
-                                    if not firstActivation then
-                                        respawnWaitUntil = now + 1.5
-                                        nextAttackTime = now + 1.5
-                                    end
-                                    hoverY = nil
-                                    needsClaim = false
-                                end
-                                if now >= respawnWaitUntil then
-                                    local boss = getAlienBoss()
-                                    local info = nil
-                                    if boss then
-                                        local bossRoot = getRootPart(boss)
-                                        if bossRoot then
-                                            info = { root = bossRoot, name = ALIEN_BOSS_NAME, inst = boss }
+        })
+        Tab:Toggle({
+            Title = "自动击杀" .. entry.label,
+            Default = false,
+            Callback = function(state)
+                autoKill = state
+                if killThread then
+                    pcall(function()
+                        task.cancel(killThread)
+                    end)
+                    killThread = nil
+                end
+                if state then
+                    killThread = task.spawn(function()
+                        local lastChar = nil
+                        local respawnWaitUntil = 0
+                        local nextAttackTime = 0
+                        while autoKill do
+                            local now = os.clock()
+                            pcall(function()
+                                local char, humanoid, root = getLocalCharacter()
+                                if char then
+                                    if char ~= lastChar then
+                                        local firstActivation = (lastChar == nil)
+                                        lastChar = char
+                                        if not firstActivation then
+                                            respawnWaitUntil = now + 1.5
+                                            nextAttackTime = now + 1.5
                                         end
                                     end
-                                    if info and info.root and info.root.Parent then
-                                        if lastBossCount == 0 then
-                                            needsClaim = false
-                                        end
-                                        lastBossCount = 1
-                                        humanoid.AutoRotate = false
-                                        local ideal = getTopCFrame(info.root)
-                                        if ideal then
-                                            local offsetXZ = Vector3.new(root.Position.X - ideal.Position.X, 0, root.Position.Z - ideal.Position.Z).Magnitude
-                                            local offsetY = math.abs(root.Position.Y - ideal.Position.Y)
-                                            if offsetXZ > 1 or offsetY > 2 then
+                                    if now >= respawnWaitUntil then
+                                        local targetInfo = getChristmasBossInfo(entry.key)
+                                        if targetInfo then
+                                            humanoid.AutoRotate = false
+                                            local ideal = getChristmasTopCFrame(targetInfo)
+                                            if ideal then
                                                 root.CFrame = ideal
-                                                hoverY = ideal.Position.Y
-                                            end
-                                            if hoverY then
-                                                local cf = root.CFrame
-                                                root.CFrame = CFrame.new(cf.Position.X, hoverY, cf.Position.Z) * (ideal - ideal.Position)
                                                 root.AssemblyLinearVelocity = Vector3.zero
                                                 root.AssemblyAngularVelocity = Vector3.zero
                                             end
-                                        end
-                                        if now >= nextAttackTime then
-                                            autoPunch(char, humanoid, info)
-                                            nextAttackTime = now + 0.1
-                                        end
-                                    else
-                                        humanoid.AutoRotate = true
-                                        hoverY = nil
-                                        if lastBossCount > 0 then
-                                            needsClaim = true
-                                            lastBossCount = 0
-                                            claimStartTime = now
-                                        end
-                                        if needsClaim then
-                                            if now - claimStartTime > 15 then
-                                                needsClaim = false
-                                            else
-                                                tryClaimAlienReward()
-                                                needsClaim = false
+                                            if now >= nextAttackTime then
+                                                autoPunch(char, humanoid, { root = targetInfo.root, inst = targetInfo.inst })
+                                                nextAttackTime = now + 0.1
                                             end
+                                        else
+                                            humanoid.AutoRotate = true
                                         end
                                     end
                                 end
+                            end)
+                            task.wait(0.02)
+                        end
+                        pcall(function()
+                            local _, humanoid = getLocalCharacter()
+                            if humanoid then
+                                humanoid.AutoRotate = true
                             end
                         end)
-                        task.wait(0.05)
-                    end
-                end)
-            else
-                pcall(function()
-                    local _, humanoid = getLocalCharacter()
-                    if humanoid then
-                        humanoid.AutoRotate = true
-                    end
-                end)
+                    end)
+                else
+                    pcall(function()
+                        local _, humanoid = getLocalCharacter()
+                        if humanoid then
+                            humanoid.AutoRotate = true
+                        end
+                    end)
+                end
             end
-        end
-    })
+        })
+    end
+    for _, entry in ipairs(CHRISTMAS_BOSSES) do
+        createChristmasBossControls(entry)
+    end
 end
 Tabs.Pet = Tabs:Create("宠物", "cat")
 do
     local Tab = Tabs.Pet
     local crystalMap = {
-        ["外星水晶"] = "Alien Crystal",
-        ["Zero Degrees Crystal"] = "Zero Degrees Crystal",
+        ["零度水晶"] = "Zero Degrees Crystal",
         ["神圣水晶"] = "Hallowed Crystal",
         ["工业水晶"] = "Industrial Crystal",
         ["丛林水晶"] = "Jungle Crystal",
@@ -5396,7 +5484,7 @@ do
     local autoOpen = false
     Tab:Dropdown({
         Title = "选择水晶",
-        Values = { "外星水晶", "Zero Degrees Crystal", "神圣水晶", "工业水晶", "丛林水晶", "银河甲骨文水晶", "力量精英水晶", "传奇水晶", "狱火水晶", "神话水晶", "冰霜水晶", "绿色水晶", "蓝色水晶" },
+        Values = { "零度水晶", "神圣水晶", "工业水晶", "丛林水晶", "银河甲骨文水晶", "力量精英水晶", "传奇水晶", "狱火水晶", "神话水晶", "冰霜水晶", "绿色水晶", "蓝色水晶" },
         Default = "外星水晶",
         Callback = function(val)
             selectedCrystal = crystalMap[val]
@@ -6205,8 +6293,8 @@ do
         {"肌肉之王", CFrame.new(-8749.94, 124.45, -5861.06)},
         {"丛林健身房", CFrame.new(-8685.62, 6.81, 2392.32)},
         {"工业健身房", CFrame.new(-5563.23389, 60.4064407, 4942.44482, -4.14692796e-14, -2.55242618e-08, -1, -7.53453051e-08, 1, -2.55242618e-08, 1, 7.53453051e-08, -4.33924137e-14)},
-        {"Zero Degrees健身房", CFrame.new(-5400, 46.8623886, 10622, 1.45993532e-14, 3.48852431e-08, -1, -4.22328803e-08, 1, 3.48852431e-08, 1, 4.22328803e-08, 1.60726569e-14)},
-        {"Alien Gym健身房", CFrame.new(-1838.57788, 58.7160721, -10412.0928, 1, -7.00015619e-08, 6.44759989e-14, 7.00015619e-08, 1, -3.87019412e-08, -6.17668013e-14, 3.87019412e-08, 1)},
+        {"零度健身房", CFrame.new(-5400, 46.8623886, 10622, 1.45993532e-14, 3.48852431e-08, -1, -4.22328803e-08, 1, 3.48852431e-08, 1, 4.22328803e-08, 1.60726569e-14)},
+        {"圣诞健身房", CFrame.new(-20000, 148.17276, -19930, -1, 9.8214139e-09, 2.7255013e-14, 9.8214139e-09, 1, 8.3461039e-08, -2.64353071e-14, 8.3461039e-08, -1)},
         {"转盘岛", CFrame.new(1952.09, 1.86, 6180.28)},
         {"熔岩争斗", CFrame.new(4472.61, 119.96, -8849.90)},
         {"沙漠争斗", CFrame.new(987.70, 17.23, -7440.26)},
@@ -6239,7 +6327,6 @@ do
     local claimGiftThread = nil
     local autoDailyReward = false
     local dailyRewardThread = nil
-
     local function getGiftRemote()
         local rEvents = ReplicatedStorage:FindFirstChild("rEvents")
         if not rEvents then return nil end
@@ -6263,6 +6350,17 @@ do
                                 if not autoClaimGift then break end
                                 pcall(function()
                                     remote:InvokeServer("claimGift", i)
+                                end)
+                                task.wait(0.15)
+                            end
+                        end
+                        local rEvents = ReplicatedStorage:FindFirstChild("rEvents")
+                        local adventEvent = rEvents and rEvents:FindFirstChild("adventCalendarRemote")
+                        if adventEvent then
+                            for day = 1, 18 do
+                                if not autoClaimGift then break end
+                                pcall(function()
+                                    adventEvent:InvokeServer("claim", day)
                                 end)
                                 task.wait(0.15)
                             end
