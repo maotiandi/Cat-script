@@ -418,10 +418,544 @@ Tabs.Attribute = Tabs:Create("属性", "user")
 do
     local Tab = Tabs.Attribute
     local currentPlayer = Players.LocalPlayer
-    local attrPara = Tab:Paragraph({
-        Title = "当前玩家属性",
-        Desc = "读取中...",
-    })
+    local GAMEPASS_MAP = {
+        { cn = "自动重生", names = { "Auto Rebirth" } },
+        { cn = "+3 宠物装备", names = { "+3 Pet Equip", "+3 Pet Slots" } },
+        { cn = "双倍力量", names = { "x2 Strength" } },
+        { cn = "+2 宠物装备", names = { "+2 Pet Equip", "+2 Pet Slots" } },
+        { cn = "2倍反复时间", names = { "x2 Rep Time" } },
+        { cn = "自动提升", names = { "Auto Lift" } },
+        { cn = "2倍耐力", names = { "x2 Durability" } },
+        { cn = "+20 存储空间", names = { "+20 Storage", "+20 Capacity" } },
+        { cn = "双倍敏捷度", names = { "x2 Agility" } },
+        { cn = "+1 光环槽位", names = { "+1 Aura Slot" } },
+        { cn = "2倍宝石", names = { "x2 Gems" } },
+        { cn = "+60 存储空间", names = { "+60 Storage", "+60 Capacity" } },
+    }
+    local translationMap = {
+        ["Orange Hedgehog"] = "橙色刺猬",
+        ["Blue Birdie"] = "蓝色小鸟",
+        ["Blue Bunny"] = "蓝色小兔",
+        ["Red Kitty"] = "红色小猫",
+        ["Dark Vampy"] = "黑暗德古拉",
+        ["Dark Golem"] = "黑暗魔像",
+        ["Silver Dog"] = "银色小狗",
+        ["Green Butterfly"] = "绿色蝴蝶",
+        ["Crimson Falcon"] = "赤红猎鹰",
+        ["Yellow Butterfly"] = "黄色蝴蝶",
+        ["Purple Dragon"] = "紫色龙",
+        ["Orange Pegasus"] = "橙色飞马",
+        ["Blue Pheonix"] = "蓝色凤凰",
+        ["Red Dragon"] = "红色龙",
+        ["Purple Falcon"] = "紫色猎鹰",
+        ["Blue Firecaster"] = "蓝色释火者",
+        ["Golden Pheonix"] = "金色凤凰",
+        ["Red Firecaster"] = "红色释火者",
+        ["White Pegasus"] = "白色飞马",
+        ["Infernal Dragon"] = "地狱火龙",
+        ["Green Firecaster"] = "绿色释火者",
+        ["White Pheonix"] = "白色凤凰",
+        ["Magic Butterfly"] = "魔法蝴蝶",
+        ["Ultra Birdie"] = "超级小鸟",
+        ["Frostwave Legends Penguin"] = "冰波传奇企鹅",
+        ["Phantom Genesis Dragon"] = "幻影创世龙",
+        ["Dark Legends Manticore"] = "黑暗蝎尾怪传奇",
+        ["Ultimate Supernova Pegasus"] = "终极超新星飞马",
+        ["Aether Spirit Bunny"] = "以太仙灵小兔",
+        ["Cybernetic Showdown Dragon"] = "赛博对决龙",
+        ["Eternal Strike Leviathan"] = "永恒打击巨兽",
+        ["Lightning Strike Phantom"] = "雷击幻影",
+        ["Darkstar Hunter"] = "暗星猎人",
+        ["Golden Viking"] = "黄金维京人",
+        ["Muscle Sensei"] = "肌肉宗师",
+        ["Neon Guardian"] = "霓虹守护者",
+        ["Core Pup"] = "核心幼崽",
+        ["Volt Talon"] = "雷电利爪",
+        ["Reactor Beast"] = "反应炉怪兽",
+        ["Plasma Ravager"] = "等离子掠夺者",
+        ["Titan Reactor"] = "泰坦反应堆",
+        ["Apex Overlord"] = "巅峰霸主",
+        ["Smiley"] = "笑脸",
+        ["Mr. Serious"] = "严肃先生",
+        ["A. Gnatomy"] = "解剖学",
+        ["Mask Of Gold"] = "黄金面具",
+        ["Sir Flame"] = "火焰先生",
+        ["Sky Hawk"] = "天空猎鹰",
+        ["Alien Girl"] = "外星女孩",
+        ["Green-Fly"] = "绿蝇",
+        ["Ice Ice"] = "冰冰",
+        ["Slitherman"] = "蛇人",
+        ["Hank"] = "汉克",
+        ["Gold Warrior"] = "黄金战士",
+        ["Boy Wonder"] = "神奇少年",
+        ["Chops"] = "砍击",
+        ["Masked Marksman"] = "蒙面神射手",
+        ["Screaming Bones"] = "尖叫的骨头",
+        ["Cool Guy Larry"] = "酷哥拉里",
+        ["Spore Beast"] = "孢子兽",
+        ["Rift Hydra"] = "裂缝九头蛇",
+        ["Phase Mantis"] = "相位螳螂",
+        ["Nebula Moth"] = "星云之蛾",
+        ["Orbit Jelly"] = "轨道凝胶",
+        ["Eclipse Wyrm"] = "日蚀巨龙",
+        ["Haunted Lantern"] = "闹鬼灯笼",
+        ["Candy Cube"] = "糖果立方体",
+        ["Cursed Candle"] = "被诅咒的蜡烛",
+        ["Jack o Block"] = "杰克方块",
+        ["Bone Block"] = "骨头块",
+        ["Coffin Crawler"] = "棺材爬行者",
+        ["Volt Wolf"] = "闪电狼",
+        ["Core Golem"] = "核心魔像",
+        ["Plasma Jelly"] = "等离子凝胶",
+        ["Surge Tiger"] = "狂潮虎",
+        ["Shard Dragon"] = "碎片龙",
+        ["Nova Phoenix"] = "新星凤凰",
+        ["Rime Fox"] = "霜雪狐",
+        ["Tuskfrost"] = "獠牙冰霜",
+        ["Polaris Owl"] = "波拉里斯猫头鹰",
+        ["Glacier Lynx"] = "冰川山猫",
+        ["Tricefrost Hydra"] = "冰霜九头蛇",
+        ["Aurora Sovereign"] = "极光之王",
+        ["Snowcap Penguin"] = "雪帽企鹅",
+        ["Gingerbread Bear"] = "姜饼熊",
+        ["Peppermint Fox"] = "薄荷狐狸",
+        ["Sleighrunner Cub"] = "雪橇跑手幼崽",
+        ["Holly Reindeer"] = "冬青驯鹿",
+        ["Giftbox Mimic"] = "礼品盒模仿者",
+        ["Snowball Yeti"] = "雪球雪人",
+        ["Frostbite Dragon"] = "冻伤之龙",
+        ["North Star Leviathan"] = "北极之星巨兽",
+        ["Common Boss Pet"] = "普通BOSS宠物",
+        ["Rare Boss Pet"] = "稀有BOSS宠物",
+        ["Epic Boss Pet"] = "史诗级BOSS宠物",
+        ["Legendary Boss Pet"] = "传奇BOSS宠物",
+        ["Mythic Boss Pet"] = "神话级BOSS宠物",
+        ["Rainbow Boss Pet"] = "彩虹BOSS宠物",
+        ["Marshmallow Mouse"] = "棉花糖老鼠",
+        ["Frosted Cookie Fox"] = "冰霜饼干狐狸",
+        ["Polar Owl"] = "极地猫头鹰",
+        ["Glacier Wyrm"] = "冰川巨蟒",
+        ["Wind-up Stag"] = "发条雄鹿",
+        ["Peppermint Griffin"] = "薄荷狮鹫",
+        ["Shadow Ram"] = "暗影公羊",
+        ["Chainfang Wyvern"] = "链牙飞龙",
+        ["Astral Starlion"] = "星界星狮",
+        ["Winter Seraph"] = "冬季炽天使",
+        ["Peppermint Pup"] = "薄荷小狗",
+        ["Royal Icing Drake"] = "皇家糖霜巨龙",
+        ["Sugarplum Phoenix"] = "糖梅凤凰",
+        ["Gingerbread Sovereign"] = "姜饼之王",
+        ["Inferno Pumpkin"] = "地狱南瓜",
+        ["Chained Spirit"] = "被锁链束缚的灵魂",
+        ["Shadow Bat"] = "暗影蝙蝠",
+        ["Venom Pumpkin"] = "毒液南瓜",
+        ["Soul Reaper"] = "灵魂收割者",
+        ["Doom Raven"] = "末日乌鸦",
+        ["Catwitch"] = "猫巫师",
+        ["Eye of Torment"] = "折磨之眼",
+        ["Cosmic Invader"] = "宇宙入侵者",
+        ["Alien Slime"] = "外星史莱姆",
+        ["UFO Bot"] = "不明飞行物机器人",
+        ["Galactic Overlord"] = "银河霸主",
+        ["Lunar Slug"] = "月球蜗牛",
+        ["UFO Axolotl"] = "不明飞行物蝾螈",
+        ["Hercules Cub"] = "大力神幼崽",
+        ["Atlas Titan"] = "阿特拉斯泰坦",
+        ["Hades Ember"] = "哈迪斯之焰",
+        ["Ares Ironfang"] = "阿瑞斯铁牙",
+        ["Poseidon Tide"] = "波塞冬之潮",
+        ["Zeus Spark"] = "宙斯之火花",
+        ["Dark Kitty"] = "黑暗小猫",
+        ["Blazestone"] = "炽焰石",
+        ["Champion Eagle"] = "冠军之鹰",
+        ["Champion Lion"] = "冠军狮子",
+        ["Holoway Dragon"] = "霍洛威龙",
+        ["Infernal Steed"] = "地狱坐骑",
+        ["Overcharged Golem"] = "超充魔像",
+        ["Leaf Chameleon"] = "叶子变色龙",
+        ["Moonlight Fox"] = "月光狐狸",
+        ["Prismcore Hound"] = "棱镜核心猎犬",
+        ["Radio Rat"] = "无线电老鼠",
+        ["Sludge Croc"] = "污泥鳄鱼",
+        ["Toxic Hound"] = "剧毒犬",
+        ["Biohazard Ape"] = "生化猿",
+        ["Nuclear Hydra"] = "核能九头蛇",
+        ["Biohazard Overlord"] = "生化霸主",
+        ["Solar Cub"] = "太阳小熊",
+        ["Nebula Lion"] = "星云狮子",
+        ["Orbital Hawk"] = "轨道猎鹰",
+        ["Planet Bull"] = "星球公牛",
+        ["Solar Dragon"] = "太阳龙",
+        ["Eclipse Overlord"] = "日蚀之王",
+        ["Alien Buddy"] = "外星伙伴",
+        ["Voidling"] = "虚空幼灵",
+        ["Meteor Beast"] = "流星兽",
+        ["Cosmic Overlord"] = "宇宙霸主",
+        ["Galactic Guardian"] = "银河守护者",
+        ["UFO Drone"] = "UFO无人机",
+        ["Ethereal Emperor"] = "虚幻皇帝",
+        ["Wind-Up Buddy"] = "发条伙伴",
+        ["Patchwork Teddy"] = "拼布泰迪熊",
+        ["Arcade Overlord"] = "街机霸主",
+        ["Toy Trooper"] = "玩具战士",
+        ["Jack-in-the-Box"] = "盒子里的杰克",
+        ["Mummy Chest"] = "木乃伊宝箱",
+        ["Shadow Spider"] = "暗影蜘蛛",
+        ["Nex Chest"] = "Nex宝箱",
+        ["Ghost Brick"] = "幽灵砖块",
+        ["Cherry Bear"] = "樱桃熊",
+        ["Peach Ring Bunny"] = "桃环兔子",
+        ["Cola Tiger"] = "可乐老虎",
+        ["Sour Gator"] = "酸味鳄鱼",
+        ["Blueberry Shark"] = "蓝莓鲨鱼",
+        ["Grape Jelly Bat"] = "葡萄果冻棒",
+        ["Rainbow Gummy Unicorn"] = "彩虹软糖独角兽",
+        ["Charge Bull"] = "冲锋公牛",
+        ["Party Burro"] = "派对小驴",
+        ["Confetti Chameleon"] = "彩屑变色龙",
+        ["Sugarfin Shark"] = "糖鳍鲨",
+        ["Prism Pea"] = "棱镜豌豆",
+        ["Emperor Dragon"] = "皇帝龙",
+        ["Cranberry Ram"] = "蔓越莓公羊",
+        ["Piecrust Turtle"] = "饼皮龟",
+        ["Cornbread Hamster"] = "玉米面包仓鼠",
+        ["Mapleback Stag"] = "枫背雄鹿",
+        ["Cornucopia Drake"] = "丰饶之龙",
+        ["Iron Gobbler"] = "钢铁吞噬者",
+        ["Inferno Drake"] = "炼狱飞龙",
+        ["Omega Emperor"] = "欧米茄皇帝",
+        ["Prism Exchange Hydra"] = "棱镜交换九头蛇",
+        ["Glacial Krampus"] = "冰川克拉姆巴斯",
+        ["Frostfire Reindeer"] = "冰火驯鹿",
+        ["Gingerbread Titan"] = "姜饼泰坦",
+        ["Celestial Christmas Dragon"] = "天界圣诞之龙",
+        ["Chaos Sorcerer"] = "混沌术士",
+        ["Coffin Sovereign"] = "棺材之王",
+        ["Eclipse Devourer"] = "日蚀吞噬者",
+        ["Electro Bunny"] = "电光小兔",
+        ["Flame Lord"] = "火焰之王",
+        ["Flaming Hedgehog"] = "烈焰刺猬",
+        ["Gilded Trade Dragon"] = "镀金贸易龙",
+        ["Inferno Unicorn"] = "炼狱独角兽",
+        ["Jungle Captain"] = "丛林队长",
+        ["Magical Pegasus"] = "魔法飞马",
+        ["Mighty Monster"] = "强力怪物",
+        ["Omega Overlord"] = "终极霸主",
+        ["Powercore Hound"] = "能量核心猎犬",
+        ["Sarge"] = "巨人",
+        ["Small Fry"] = "小家伙",
+        ["Speedy Sally"] = "疾速莎莉",
+        ["Spooky Cauldron"] = "诡异坩埚",
+        ["Swift Samurai"] = "迅捷武士",
+        ["Titanium Hydra"] = "钛金九头蛇",
+        ["Tribal Overlord"] = "部落霸主",
+        ["Tundra Dragon"] = "冰原龙",
+        ["Voltaic Falcon"] = "电流猎鹰",
+        ["Wild Wizard"] = "狂野巫师",
+        ["Jelly Egg"] = "果冻蛋",
+        ["Thanksgiving Exclusive Egg"] = "感恩节限定蛋",
+        ["Blue Hedgehog"] = "蓝色刺猬",
+        ["Candy Wisp"] = "糖果精灵",
+        ["Dark Squeak"] = "黑暗尖叫声",
+        ["Green Bunny"] = "绿色兔子",
+        ["Green Hedgehog"] = "绿色刺猬",
+        ["Mushroom Sprout"] = "蘑菇幼苗",
+        ["Orange Birdie"] = "橙色小鸟",
+        ["Pebble Dragon"] = "鹅卵石龙",
+        ["Purple Birdie"] = "紫色小鸟",
+        ["Purple Dog"] = "紫色小狗",
+        ["Purple Kitty"] = "紫色小猫",
+        ["Red Bunny"] = "红色兔子",
+        ["Tan Dog"] = "棕褐色狗",
+        ["White Squeak"] = "白色吱吱声",
+        ["Yellow Squeak"] = "黄色尖叫声",
+        ["Crimson Vampy"] = "猩红吸血鬼",
+        ["Green Golem"] = "绿色魔像",
+        ["Green Vampy"] = "绿色吸血鬼",
+        ["Pink Butterfly"] = "粉色蝴蝶",
+        ["Red Golem"] = "红色魔像",
+        ["Blue Falcon"] = "蓝色猎鹰",
+        ["Golden Angel"] = "金色天使",
+        ["Light Angel"] = "光天使",
+        ["Orange Dragon"] = "橙色龙",
+        ["Orange Falcon"] = "橙色猎鹰",
+        ["Purple Angel"] = "紫色天使",
+        ["Purple Pegasus"] = "紫色飞马",
+        ["Griffin"] = "狮鹫",
+        ["Prismatic Chimera"] = "棱镜奇美拉",
+        ["Red Pheonix"] = "红色凤凰",
+        ["Venom Bloom"] = "毒液花朵",
+        ["Crowned Glory Seraph"] = "加冕荣耀炽天使",
+        ["Crystal Unicorn"] = "水晶独角兽",
+        ["Eclipse Sovereign"] = "日蚀君王",
+        ["Electro Golem"] = "电魔像",
+        ["Golden Champion Phoenix"] = "黄金冠军凤凰",
+        ["Moonlight"] = "月光",
+        ["Quantum Dragon"] = "量子龙",
+        ["Void Dragon"] = "虚空之龙",
+        ["Blue Aura"] = "蓝色光环",
+        ["Green Aura"] = "绿色光环",
+        ["Purple Aura"] = "紫色光环",
+        ["Red Aura"] = "红色光环",
+        ["Yellow Aura"] = "黄色光环",
+        ["Common Aura"] = "普通光环",
+        ["Electro"] = "电光",
+        ["Purple Nova"] = "紫色新星",
+        ["Astral Electro"] = "星界电光",
+        ["Dark Electro"] = "黑暗电光",
+        ["Frostfire Aura"] = "冰火光环",
+        ["Nature's Wrath"] = "大自然之怒",
+        ["Power Lightning"] = "能量闪电",
+        ["Rare Aura"] = "稀有光环",
+        ["Supernova"] = "超新星",
+        ["Ultra Inferno"] = "终极炼狱",
+        ["Ultra Mirage"] = "超级幻影",
+        ["Astral Vortex"] = "星界漩涡",
+        ["Aurora Crown"] = "极光王冠",
+        ["Azure Tundra"] = "蔚蓝冰原",
+        ["Celestial Ascension"] = "天界晋升",
+        ["Cookie Crumble"] = "饼干碎屑",
+        ["Cursed Chains"] = "被诅咒的锁链",
+        ["Enchanted Mirage"] = "附魔幻影",
+        ["Frozen Halo"] = "冰冻光环",
+        ["Grand Supernova"] = "伟大超新星",
+        ["Ice Sculptor's Halo"] = "冰雕塑师的光环",
+        ["Lightning"] = "闪电",
+        ["Peppermint Parade"] = "薄荷花车盛大游行",
+        ["Peppermint Vortex"] = "薄荷漩涡",
+        ["Sugar Rush"] = "糖分狂潮",
+        ["Unstable Mirage"] = "不稳定幻影",
+        ["Blizzard Titan"] = "暴风雪泰坦",
+        ["Dark Lightning"] = "黑暗闪电",
+        ["Dark Storm"] = "黑暗风暴",
+        ["Entropic Blast"] = "熵能爆裂",
+        ["Epic Aura"] = "史诗光环",
+        ["Eternal Megastrike"] = "永恒巨击",
+        ["Hades Soulfire"] = "哈迪斯灵魂之火",
+        ["Harvest Breeze"] = "丰收之风",
+        ["Harvest Crown"] = "丰收王冠",
+        ["Haunted Overlord Aura"] = "灵异霸主光环",
+        ["Inferno"] = "地狱火",
+        ["Legendary Aura"] = "传奇光环",
+        ["Mothership Reactor"] = "母舰反应堆",
+        ["Muscle King"] = "肌肉之王",
+        ["Mythic Aura"] = "神话光环",
+        ["North Star Ascension"] = "北极之星升天",
+        ["Olympian Champion"] = "奥林匹克冠军",
+        ["Omega Ascension"] = "欧米茄之升",
+        ["Overdrive Aura"] = "超载光环",
+        ["Poseidon's Wrath"] = "波塞冬之怒",
+        ["Prism Exchange"] = "棱镜兑换",
+        ["Pumpkin Aura"] = "南瓜光环",
+        ["Rainbow Aura"] = "彩虹光环",
+        ["Spooky Aura"] = "恐怖光环",
+        ["Sugar Star Ascension"] = "糖果之星的崛起",
+        ["Vampire Aura"] = "吸血鬼光环",
+        ["Voltage Aura"] = "电能光环",
+        ["Zeus Thunderstorm"] = "宙斯雷暴",
+        ["GoldenBarbell"] = "黄金杠铃",
+        ["PurplePullups"] = "紫色引体向上",
+        ["Concrete Barbell"] = "混凝土哑铃",
+        ["Gingerbread Barbell"] = "姜饼杠铃",
+        ["Halloween Barbell"] = "万圣节杠铃",
+        ["Harvest Feast Barbell"] = "丰收集宴杠铃",
+        ["Hell Barbell"] = "地狱杠铃",
+        ["Permafrost Barbell"] = "永久冻土杠铃",
+        ["Sleigh Barbell"] = "雪橇杠铃",
+        ["Heavenly Dumbbell"] = "天界哑铃",
+        ["Alien Bar"] = "外星酒吧",
+        ["Apollo Sunforge Barbell"] = "阿波罗太阳熔炼杠铃",
+        ["Ares Warforge Barbell"] = "阿瑞斯战争锻造杠铃",
+        ["Cookie Crunch Dumbbell"] = "曲奇脆化哑铃",
+        ["Crystal Handweight"] = "水晶哑铃",
+        ["Frostforged Dumbbell"] = "冰霜锻造哑铃",
+        ["Halloween Weight"] = "万圣节重量",
+        ["Peppermint Dumbbell"] = "薄荷哑铃",
+        ["Snowglobe Dumbbell"] = "雪景球哑铃",
+        ["Hercules Lionbells"] = "大力神狮铃铛",
+        ["Plasma Dumbbell"] = "等离子哑铃",
+        ["Poseidon Tideweight"] = "波塞冬潮汐之重",
+        ["Gem Treadmill"] = "宝石跑步机",
+        ["Halloween Treadmill"] = "万圣节跑步机",
+        ["Reindeer Express"] = "驯鹿快车",
+        ["Toy Soldier Treadmill"] = "玩具士兵跑步机",
+        ["Alien Treadmill"] = "外星跑步机",
+        ["Hades Infernal Track"] = "哈迪斯地狱赛道",
+        ["Zeus Stormrunner Treadmill"] = "宙斯风暴跑者跑步机",
+        ["Lava Treadmill"] = "熔岩跑步机",
+        ["Enchanted Pullup Bar"] = "魔法引体向上杠",
+        ["Halloween Pullups"] = "万圣节引体向上",
+        ["Obsidian Pull-Up"] = "黑曜石引体杆",
+        ["Alien Pull-Up Bar"] = "外星人引体杆",
+        ["Atlas Titan Pull-Up Bar"] = "阿特拉斯泰坦引体杆",
+        ["Hermes Skyframe Pull-Up Bar"] = "赫尔墨斯天空框架引体杆",
+        ["Celestial Bench Press"] = "天界卧推",
+        ["Gilded Gingerbread Bench"] = "镀金姜饼长椅",
+        ["Protein Bar"] = "蛋白质棒",
+        ["Energy Bar"] = "能量棒",
+        ["TOUGH Bar"] = "健壮条",
+        ["Protein Shake"] = "蛋白质奶昔",
+        ["Energy Shake"] = "能量奶昔",
+        ["ULTRA Shake"] = "超级奶昔",
+        ["Protein Egg"] = "蛋白质蛋",
+        ["Tropical Shake"] = "热带奶昔",
+        ["Momentum Boost I"] = "动量加成I",
+        ["Momentum Boost II"] = "动量加成II",
+        ["Momentum Boost III"] = "动量加成III",
+        ["Momentum Boost MAX"] = "动量加成最大值",
+        ["Spooky XP Elixir I"] = "诡异经验药剂I",
+        ["Spooky XP Elixir II"] = "恐怖经验药水II",
+        ["Spooky XP Elixir III"] = "恐怖经验药剂III",
+        ["Cursed Might Elixir"] = "被诅咒的力量药剂",
+        ["Undying Elixir"] = "不朽灵药",
+        ["Bloodrage Elixir"] = "狂怒之血药剂",
+        ["Arctic Might"] = "北极之威",
+        ["Glacier Fortitude"] = "冰川之韧",
+        ["Alien Serum"] = "外星血清",
+        ["Thanksgiving Potion"] = "感恩节药水",
+        ["Pumpkin Pie"] = "南瓜派",
+        ["Turkey"] = "土耳其",
+        ["Gingerbread Protein Cookie"] = "姜饼蛋白饼干",
+        ["Candy Cane Energy Drink"] = "拐杖糖能量饮料",
+        ["Santa Strength Shake"] = "圣诞老人力量奶昔",
+        ["Golden Boost Chest"] = "黄金加成宝箱",
+        ["Gingerbread Protein Bar"] = "姜饼蛋白棒",
+        ["Snowberry Shake"] = "雪莓奶昔",
+        ["Muscle Mints"] = "肌肉薄荷糖",
+        ["Coal Protein"] = "煤炭蛋白",
+        ["Starlight Shake"] = "星光之舞",
+        ["Cinnamon Strength Shake"] = "肉桂能量奶昔",
+        ["Spooky Trait"] = "阴森特性",
+        ["Festive Trait"] = "节庆特性",
+        ["Common Ascension Core"] = "普通升天核心",
+        ["Rare Ascension Core"] = "稀有升天核心",
+        ["Epic Ascension Core"] = "史诗级晋升核心",
+        ["Legendary Ascension Core"] = "传奇级升天核心",
+        ["Mythic Ascension Core"] = "神话升天核心",
+        ["Rainbow Ascension Core"] = "彩虹升天核心",
+        ["The aura of a supernatural lord"] = "灵异霸主光环",
+        ["Cookie Crumble Aura"] = "饼干碎屑光环",
+        ["Sugar Star Ascension Aura"] = "糖果之星晋阶光环",
+    }
+    local compactMap = nil
+    local function lookupTranslation(name)
+        if not name then return nil end
+        local v = translationMap[name]
+        if v then return v end
+        if not compactMap then
+            compactMap = {}
+            for k, val in pairs(translationMap) do
+                compactMap[(k:lower():gsub("[^%w]", ""))] = val
+            end
+        end
+        return compactMap[(name:lower():gsub("[^%w]", ""))]
+    end
+    local function translateName(name)
+        return lookupTranslation(name)
+    end
+    local function getDisplayName(inst)
+        if not inst then return nil end
+        return lookupTranslation(inst.Name)
+    end
+    local function countContainer(container, folders, trackEvolved)
+        local res = {}
+        if not container then return res end
+        local function addItem(inst)
+            if not inst then return end
+            local key = inst.Name
+            if not key or key == "" then return end
+            local rec = res[key]
+            if not rec then
+                rec = { total = 0, evolved = 0, display = getDisplayName(inst) }
+                res[key] = rec
+            end
+            rec.total = rec.total + 1
+            if trackEvolved then
+                local ev = inst:FindFirstChild("evolved")
+                if ev and ev:IsA("BoolValue") and ev.Value then
+                    rec.evolved = rec.evolved + 1
+                end
+            end
+        end
+        if folders and #folders > 0 then
+            for _, fname in ipairs(folders) do
+                local f = container:FindFirstChild(fname)
+                if f then
+                    for _, ch in ipairs(f:GetChildren()) do
+                        addItem(ch)
+                    end
+                end
+            end
+        else
+            for _, ch in ipairs(container:GetChildren()) do
+                addItem(ch)
+            end
+        end
+        return res
+    end
+    local function buildSection(title, counts, trackEvolved)
+        local keys = {}
+        for k, r in pairs(counts) do
+            if r.display and r.display ~= "" and r.display ~= k then
+                table.insert(keys, k)
+            end
+        end
+        table.sort(keys, function(a, b)
+            return counts[a].display < counts[b].display
+        end)
+        local lines = {}
+        for _, k in ipairs(keys) do
+            local r = counts[k]
+            if trackEvolved then
+                table.insert(lines, r.display .. " (进化" .. r.evolved .. "个\\未进化" .. (r.total - r.evolved) .. "个)")
+            else
+                table.insert(lines, r.display .. " (" .. r.total .. "个)")
+            end
+        end
+        if #lines == 0 then
+            return title .. "：无"
+        end
+        return title .. "：\n" .. table.concat(lines, "\n")
+    end
+    local function isPassOwned(v)
+        if not v then return false end
+        if typeof(v) == "boolean" then return v end
+        if v:IsA("BoolValue") then return v.Value end
+        if v:IsA("ValueBase") then
+            local val = v.Value
+            return val ~= nil and val ~= false and val ~= 0 and val ~= ""
+        end
+        return true
+    end
+    local function getGamepassInfo(plr)
+        local ownedList = {}
+        local ownedCount = 0
+        local totalCount = #GAMEPASS_MAP
+        local gps = plr:FindFirstChild("ownedGamepasses")
+        for _, entry in ipairs(GAMEPASS_MAP) do
+            local found = false
+            if gps then
+                for _, alias in ipairs(entry.names) do
+                    local v = gps:FindFirstChild(alias)
+                    if not v then
+                        local ok, direct = pcall(function()
+                            return gps[alias]
+                        end)
+                        if ok then v = direct end
+                    end
+                    if isPassOwned(v) then
+                        found = true
+                        break
+                    end
+                end
+            end
+            if found then
+                ownedCount = ownedCount + 1
+                table.insert(ownedList, entry.cn)
+            end
+        end
+        return ownedCount, totalCount, ownedList
+    end
     local function getAttrString(plr)
         if not plr then return "无效玩家" end
         local leaderstats = plr:FindFirstChild("leaderstats")
@@ -435,17 +969,7 @@ do
             if v2 and v2:IsA("ValueBase") then return tostring(v2.Value) end
             return "0"
         end
-        local gpCount = 0
-        local gps = plr:FindFirstChild("ownedGamepasses")
-        if gps then
-            if gps:IsA("Folder") then
-                for _, v in ipairs(gps:GetChildren()) do
-                    if v:IsA("BoolValue") and v.Value then gpCount = gpCount + 1 end
-                end
-            elseif gps:IsA("BoolValue") and gps.Value then
-                gpCount = 1
-            end
-        end
+        local gpOwned, gpTotal, gpList = getGamepassInfo(plr)
         local s = ""
         s = s .. "力量: " .. getVal(leaderstats, "Strength") .. "\n"
         s = s .. "耐力: " .. getVal(plr, "Durability") .. "\n"
@@ -460,11 +984,46 @@ do
         s = s .. "玉米糖: " .. getVal(plr, "CandyCorn") .. "\n"
         s = s .. "雪花: " .. getVal(gym, "Snowflakes") .. "\n"
         s = s .. "外星人货币: " .. getVal(gym, "AlienTokens") .. "\n"
+        s = s .. "拐杖糖: " .. getVal(gym, "CandyCanes") .. "\n"
         s = s .. "奖章: " .. getVal(plr, "Medals") .. "\n"
         s = s .. "氏族点数: " .. getVal(plr, "ClanPoints") .. "\n"
-        s = s .. "通行证数量: " .. tostring(gpCount)
+        s = s .. "通行证数量: " .. gpOwned .. "/" .. gpTotal
+        if #gpList > 0 then
+            s = s .. "\n已拥有通行证: " .. table.concat(gpList, "、")
+        else
+            s = s .. "\n已拥有通行证: 无"
+        end
+        local petFolders = {"Unique", "Rare", "Epic", "Basic", "Advanced"}
+        local auraFolders = {"Unique", "Rare", "Epic", "Basic", "Advanced"}
+        local skinFolders = {"Unique", "Rare", "Legendary", "Epic", "Common", "Admin"}
+        local petCounts = countContainer(plr:FindFirstChild("petsFolder"), petFolders, true)
+        s = s .. "\n\n" .. buildSection("宠物", petCounts, true)
+        local auraCounts = countContainer(plr:FindFirstChild("powerUpsFolder"), auraFolders, true)
+        s = s .. "\n\n" .. buildSection("光环", auraCounts, true)
+        local skinCounts = countContainer(plr:FindFirstChild("machineSkinsFolder"), skinFolders, false)
+        s = s .. "\n\n" .. buildSection("皮肤", skinCounts, false)
+        local itemCounts = countContainer(plr:FindFirstChild("Backpack"), nil, false)
+        local char = plr.Character
+        if char then
+            for _, ch in ipairs(char:GetChildren()) do
+                if ch:IsA("Tool") then
+                    local key = ch.Name
+                    local rec = itemCounts[key]
+                    if not rec then
+                        rec = { total = 0, evolved = 0, display = getDisplayName(ch) }
+                        itemCounts[key] = rec
+                    end
+                    rec.total = rec.total + 1
+                end
+            end
+        end
+        s = s .. "\n\n" .. buildSection("物品", itemCounts, false)
         return s
     end
+    local attrPara = Tab:Paragraph({
+        Title = "当前玩家属性",
+        Desc = "读取中...",
+    })
     task.spawn(function()
         while Tab do
             if currentPlayer then
@@ -5598,7 +6157,7 @@ do
                             status = "存在"
                         end
                     end
-                    table.insert(lines, entry.label .. ": " .. status .. " | 高度:" .. tostring(entry.height))
+                    table.insert(lines, entry.label .. ": " .. status)
                 end
                 christmasBossStatusPara:SetDesc(table.concat(lines, "\n"))
             end)
@@ -5705,6 +6264,347 @@ do
     for _, entry in ipairs(CHRISTMAS_BOSSES) do
         createChristmasBossControls(entry)
     end
+    local SHOP_ITEMS = {
+        { cn = "姜饼杠铃", en = "GingerbreadBarbell", price = 1000 },
+        { cn = "镀金姜饼长椅", en = "Gilded Gingerbread Bench", price = 2000 },
+        { cn = "肉桂能量奶昔", en = "Cinnamon Strength Shake", price = 1200 },
+        { cn = "节庆特性", en = "Festive Trait", price = 8000 },
+        { cn = "薄荷小狗", en = "Peppermint Pup", price = 4000 },
+        { cn = "糖梅凤凰", en = "Sugarplum Phoenix", price = 8000 },
+        { cn = "饼干碎屑光环", en = "Cookie Crumble Aura", price = 2000 },
+        { cn = "糖果之星晋阶光环", en = "Sugar Star Ascension Aura", price = 3500 },
+    }
+    local shopNames = {}
+    local shopMap = {}
+    for _, item in ipairs(SHOP_ITEMS) do
+        table.insert(shopNames, item.cn)
+        shopMap[item.cn] = item
+    end
+    local selectedShopOrder = {}
+    local ownedShop = {}
+    local autoBuyShop = false
+    local shopDropdown = nil
+    local function getChristmasShopEvent()
+        local rs = game:GetService("ReplicatedStorage")
+        local packages = rs:FindFirstChild("packages")
+        local net = packages and packages:FindFirstChild("Net")
+        return net and net:FindFirstChild("RF/ChristmasShop")
+    end
+    local function getCandyCanes()
+        local lp = Players.LocalPlayer
+        local gym = lp:FindFirstChild("GymCurrencies")
+        local val = gym and gym:FindFirstChild("CandyCanes")
+        if val and val:IsA("ValueBase") then
+            return tonumber(val.Value) or 0
+        end
+        return 0
+    end
+    shopDropdown = Tab:Dropdown({
+        Title = "选择限时商店物品",
+        Values = shopNames,
+        Default = {},
+        Multi = true,
+        Callback = function(selected)
+            local newOrder = {}
+            local selectedSet = {}
+            if type(selected) == "table" then
+                for _, v in ipairs(selected) do
+                    selectedSet[v] = true
+                end
+            end
+            for _, v in ipairs(selectedShopOrder) do
+                if selectedSet[v] then
+                    table.insert(newOrder, v)
+                    selectedSet[v] = nil
+                end
+            end
+            for _, v in ipairs(selected) do
+                if selectedSet[v] then
+                    table.insert(newOrder, v)
+                end
+            end
+            selectedShopOrder = newOrder
+        end
+    })
+    Tab:Toggle({
+        Title = "自动购买限时商店",
+        Default = false,
+        Callback = function(state)
+            autoBuyShop = state
+            if _G.CatChristmasShopThread then
+                pcall(function()
+                    task.cancel(_G.CatChristmasShopThread)
+                end)
+                _G.CatChristmasShopThread = nil
+            end
+            if state then
+                _G.CatChristmasShopThread = task.spawn(function()
+                    while autoBuyShop do
+                        pcall(function()
+                            if #selectedShopOrder > 0 then
+                                local Event = getChristmasShopEvent()
+                                if Event then
+                                    for _, cnName in ipairs(selectedShopOrder) do
+                                        if not autoBuyShop then
+                                            break
+                                        end
+                                        local info = shopMap[cnName]
+                                        if info and not ownedShop[info.en] then
+                                            local cur = getCandyCanes()
+                                            if cur >= info.price then
+                                                Event:InvokeServer(info.en)
+                                                task.wait(0.25)
+                                                local after = getCandyCanes()
+                                                if after < cur then
+                                                    ownedShop[info.en] = true
+                                                else
+                                                    ownedShop[info.en] = true
+                                                end
+                                                task.wait(0.15)
+                                            end
+                                        end
+                                    end
+                                end
+                            end
+                        end)
+                        task.wait(0.5)
+                    end
+                end)
+            end
+        end
+    })
+    local LIMITED_ITEMS = {
+        { cn = "棉花糖老鼠", en = "Marshmallow Mouse", type = "pet" },
+        { cn = "冰霜饼干狐狸", en = "Frosted Cookie Fox", type = "pet" },
+        { cn = "极地猫头鹰", en = "Polar Owl", type = "pet" },
+        { cn = "冰川巨蟒", en = "Glacier Wyrm", type = "pet" },
+        { cn = "发条雄鹿", en = "Wind-up Stag", type = "pet" },
+        { cn = "薄荷狮鹫", en = "Peppermint Griffin", type = "pet" },
+        { cn = "暗影公羊", en = "Shadow Ram", type = "pet" },
+        { cn = "链牙飞龙", en = "Chainfang Wyvern", type = "pet" },
+        { cn = "星界星狮", en = "Astral Starlion", type = "pet" },
+        { cn = "冬季炽天使", en = "Winter Seraph", type = "pet" },
+        { cn = "薄荷小狗", en = "Peppermint Pup", type = "pet" },
+        { cn = "糖梅凤凰", en = "Sugarplum Phoenix", type = "pet" },
+        { cn = "饼干碎屑光环", en = "Cookie Crumble Aura", type = "aura" },
+        { cn = "糖果之星晋阶光环", en = "Sugar Star Ascension Aura", type = "aura" },
+    }
+    local limitedNames = {}
+    local limitedMap = {}
+    for _, item in ipairs(LIMITED_ITEMS) do
+        table.insert(limitedNames, item.cn)
+        limitedMap[item.cn] = item
+    end
+    local function getLimitedItemInstances(itemType, enName)
+        local result = {}
+        local plr = Players.LocalPlayer
+        if itemType == "pet" then
+            local pf = plr:FindFirstChild("petsFolder")
+            if pf then
+                for _, d in ipairs(pf:GetDescendants()) do
+                    if d.Name == enName then
+                        table.insert(result, d)
+                    end
+                end
+            end
+        elseif itemType == "aura" then
+            local af = plr:FindFirstChild("powerUpsFolder")
+            if af then
+                for _, d in ipairs(af:GetDescendants()) do
+                    if d.Name == enName then
+                        table.insert(result, d)
+                    end
+                end
+            end
+        end
+        if #result == 0 then
+            pcall(function()
+                for _, obj in ipairs(getnilinstances()) do
+                    if obj.Name == enName then
+                        table.insert(result, obj)
+                    end
+                end
+            end)
+        end
+        return result
+    end
+    local function isLimitedItemEvolved(item)
+        if not item then
+            return false
+        end
+        local ev = item:FindFirstChild("evolved")
+        return ev ~= nil and ev:IsA("BoolValue") and ev.Value == true
+    end
+    local selectedLimitedSellList = {}
+    local autoSellLimited = false
+    local limitedSellDropdown = Tab:Dropdown({
+        Title = "选择自动售卖限时物品",
+        Values = limitedNames,
+        Default = {},
+        Multi = true,
+        Callback = function(selected)
+            selectedLimitedSellList = {}
+            if type(selected) == "table" then
+                for _, v in ipairs(selected) do
+                    if limitedMap[v] then
+                        table.insert(selectedLimitedSellList, limitedMap[v])
+                    end
+                end
+            end
+        end
+    })
+    Tab:Toggle({
+        Title = "自动售卖限时物品",
+        Default = false,
+        Callback = function(state)
+            autoSellLimited = state
+            if _G.CatLimitedSellThread then
+                pcall(function()
+                    task.cancel(_G.CatLimitedSellThread)
+                end)
+                _G.CatLimitedSellThread = nil
+            end
+            if state then
+                _G.CatLimitedSellThread = task.spawn(function()
+                    while autoSellLimited do
+                        pcall(function()
+                            local rEvents = ReplicatedStorage:FindFirstChild("rEvents")
+                            if not rEvents then
+                                return
+                            end
+                            for _, itemInfo in ipairs(selectedLimitedSellList) do
+                                if not autoSellLimited then
+                                    break
+                                end
+                                local instances = getLimitedItemInstances(itemInfo.type, itemInfo.en)
+                                for _, inst in ipairs(instances) do
+                                    if not autoSellLimited then
+                                        break
+                                    end
+                                    if inst and inst.Parent then
+                                        local unsellable = inst:FindFirstChild("unsellable")
+                                        if not (unsellable and unsellable:IsA("BoolValue") and unsellable.Value) then
+                                            if itemInfo.type == "pet" then
+                                                local ev = rEvents:FindFirstChild("sellPetEvent")
+                                                if ev then
+                                                    ev:FireServer("sellPet", inst)
+                                                    task.wait(0.1)
+                                                end
+                                            else
+                                                local ev = rEvents:FindFirstChild("sellPowerUpEvent")
+                                                if ev then
+                                                    ev:FireServer("sellPowerUp", inst)
+                                                    task.wait(0.1)
+                                                end
+                                            end
+                                        end
+                                    end
+                                end
+                            end
+                        end)
+                        task.wait(0.3)
+                    end
+                end)
+            end
+        end
+    })
+    local selectedLimitedEvolveList = {}
+    local autoEvolveLimited = false
+    local limitedEvolveDropdown = Tab:Dropdown({
+        Title = "选择自动进化限时物品",
+        Values = limitedNames,
+        Default = {},
+        Multi = true,
+        Callback = function(selected)
+            selectedLimitedEvolveList = {}
+            if type(selected) == "table" then
+                for _, v in ipairs(selected) do
+                    if limitedMap[v] then
+                        table.insert(selectedLimitedEvolveList, limitedMap[v])
+                    end
+                end
+            end
+        end
+    })
+    Tab:Toggle({
+        Title = "自动进化限时物品",
+        Default = false,
+        Callback = function(state)
+            autoEvolveLimited = state
+            if _G.CatLimitedEvolveThread then
+                pcall(function()
+                    task.cancel(_G.CatLimitedEvolveThread)
+                end)
+                _G.CatLimitedEvolveThread = nil
+            end
+            if state then
+                _G.CatLimitedEvolveThread = task.spawn(function()
+                    while autoEvolveLimited do
+                        pcall(function()
+                            local rEvents = ReplicatedStorage:FindFirstChild("rEvents")
+                            if not rEvents then
+                                return
+                            end
+                            for _, itemInfo in ipairs(selectedLimitedEvolveList) do
+                                if not autoEvolveLimited then
+                                    break
+                                end
+                                local instances = getLimitedItemInstances(itemInfo.type, itemInfo.en)
+                                local unevolved = {}
+                                for _, inst in ipairs(instances) do
+                                    if not isLimitedItemEvolved(inst) then
+                                        table.insert(unevolved, inst)
+                                    end
+                                end
+                                if #unevolved >= 5 then
+                                    if itemInfo.type == "pet" then
+                                        local ev = rEvents:FindFirstChild("petEvolveEvent")
+                                        if ev then
+                                            ev:FireServer("evolvePet", itemInfo.en)
+                                            task.wait(0.3)
+                                        end
+                                    else
+                                        local ev = rEvents:FindFirstChild("evolvePowerUpEvent")
+                                        if ev and unevolved[1] then
+                                            ev:FireServer("evolvePowerUp", unevolved[1])
+                                            task.wait(0.3)
+                                        end
+                                    end
+                                end
+                            end
+                        end)
+                        task.wait(0.3)
+                    end
+                end)
+            end
+        end
+    })
+    Tab:Button({
+        Title = "刷新下拉菜单",
+        Callback = function()
+            if shopDropdown and shopDropdown.Refresh then
+                pcall(function()
+                    shopDropdown:Refresh(shopNames)
+                end)
+            end
+            if limitedSellDropdown and limitedSellDropdown.Refresh then
+                pcall(function()
+                    limitedSellDropdown:Refresh(limitedNames)
+                end)
+            end
+            if limitedEvolveDropdown and limitedEvolveDropdown.Refresh then
+                pcall(function()
+                    limitedEvolveDropdown:Refresh(limitedNames)
+                end)
+            end
+        end
+    })
+    Tab:Paragraph({
+        Title = "限时商店与售卖进化教程",
+        Desc = "1. 自动购买限时商店：在“选择限时商店物品”多选下拉菜单中按顺序勾选需要购买的物品（后勾选的排在后），开启“自动购买限时商店”后，会按勾选顺序检查拐杖糖(CandyCanes)余额，足够则购买，不足则跳过并尝试下一个。\n2. 自动售卖限时物品：在“选择自动售卖限时物品”多选下拉菜单中勾选需要卖出的新宠物/光环，开启“自动售卖限时物品”后自动出售对应物品。\n3. 自动进化限时物品：在“选择自动进化限时物品”多选下拉菜单中勾选需要进化的新宠物/光环，开启“自动进化限时物品”后，当对应未进化数量满足5个时自动触发进化。\n4. 点击“刷新下拉菜单”可重新加载商店购买、售卖与进化的下拉列表。",
+        Image = "book",
+        ImageSize = 26,
+    })
 end
 Tabs.Pet = Tabs:Create("宠物", "cat")
 do
@@ -5723,12 +6623,12 @@ do
         ["绿色水晶"] = "Green Crystal",
         ["蓝色水晶"] = "Blue Crystal",
     }
-    local selectedCrystal = "Zero Degrees Crystal"
+    local selectedCrystal = "零度水晶"
     local autoOpen = false
     Tab:Dropdown({
         Title = "选择水晶",
         Values = { "零度水晶", "神圣水晶", "工业水晶", "丛林水晶", "银河甲骨文水晶", "力量精英水晶", "传奇水晶", "狱火水晶", "神话水晶", "冰霜水晶", "绿色水晶", "蓝色水晶" },
-        Default = "外星水晶",
+        Default = "零度水晶",
         Callback = function(val)
             selectedCrystal = crystalMap[val]
         end
@@ -5852,12 +6752,12 @@ do
         ["相位螳螂"] = "Phase Mantis",
         ["裂缝九头蛇"] = "Rift Hydra",
         ["孢子兽"] = "Spore Beast",
-        ["Rime Fox"] = "Rime Fox",
-        ["Tuskfrost"] = "Tuskfrost",
-        ["Polaris Owl"] = "Polaris Owl",
-        ["Glacier Lynx"] = "Glacier Lynx",
-        ["Tricefrost Hydra"] = "Tricefrost Hydra",
-        ["Aurora Sovereign"] = "Aurora Sovereign"
+        ["霜雪狐"] = "Rime Fox",
+        ["獠牙冰霜"] = "Tuskfrost",
+        ["波拉里斯猫头鹰"] = "Polaris Owl",
+        ["冰川山猫"] = "Glacier Lynx",
+        ["冰霜九头蛇"] = "Tricefrost Hydra",
+        ["极光之王"] = "Aurora Sovereign",
     }
     local shopPetValues = {
         "橙色刺猬", "红色小猫", "蓝色小鸟", "蓝色小兔", "黑暗德古拉",
@@ -5874,11 +6774,10 @@ do
         "黄金维金人", "肌肉老师", "霓虹守护者",
         "终极超新星飞马", "黑暗蝎尾怪传奇", "幻影创世龙", "冰波传奇企鹅", "以太仙灵小兔", "赛博对决龙", "核心小狗", "伏特爪", "等离子掠夺者", "反应堆兽", "顶峰霸主",
         "日蚀巨龙", "轨道凝胶", "星云之蛾", "相位螳螂", "裂缝九头蛇", "孢子兽",
-        "Rime Fox", "Tuskfrost", "Polaris Owl", "Glacier Lynx", "Tricefrost Hydra", "Aurora Sovereign"
+        "霜雪狐", "獠牙冰霜", "波拉里斯猫头鹰", "冰川山猫", "冰霜九头蛇", "极光之王",
     }
     local selectedShopPet = "Orange Hedgehog"
     local autoBuyPet = false
-
     local crystalPools = {
         ["Alien Crystal"] = {"Eclipse Wyrm", "Orbit Jelly", "Nebula Moth", "Phase Mantis", "Rift Hydra", "Spore Beast"},
         ["Zero Degrees Crystal"] = {"Rime Fox", "Tuskfrost", "Polaris Owl", "Glacier Lynx", "Tricefrost Hydra", "Aurora Sovereign"}
@@ -5889,7 +6788,6 @@ do
             petToCrystal[pName] = cName
         end
     end
-
     Tab:Dropdown({
         Title = "选择宠物/光环",
         Values = shopPetValues,
@@ -5958,157 +6856,369 @@ do
     local sellItemMap = {}
     local petFolders = {"Unique", "Rare", "Epic", "Basic", "Advanced"}
     local auraFolders = {"Unique", "Rare", "Epic", "Basic", "Advanced"}
+    local skinFolders = {"Unique", "Rare", "Legendary", "Epic", "Common", "Admin"}
     local translationMap = {
         ["Orange Hedgehog"] = "橙色刺猬",
-        ["Red Kitty"] = "红色小猫",
         ["Blue Birdie"] = "蓝色小鸟",
         ["Blue Bunny"] = "蓝色小兔",
+        ["Red Kitty"] = "红色小猫",
         ["Dark Vampy"] = "黑暗德古拉",
-        ["Blue Aura"] = "蓝色光环",
-        ["Purple Aura"] = "紫色光环",
-        ["Green Aura"] = "绿色光环",
-        ["Red Aura"] = "红色光环",
-        ["Yellow Aura"] = "黄色光环",
-        ["Silver Dog"] = "银色小狗",
         ["Dark Golem"] = "黑暗魔像",
+        ["Silver Dog"] = "银色小狗",
         ["Green Butterfly"] = "绿色蝴蝶",
         ["Crimson Falcon"] = "赤红猎鹰",
-        ["Electro"] = "电光",
-        ["Purple Nova"] = "紫色新环",
         ["Yellow Butterfly"] = "黄色蝴蝶",
         ["Purple Dragon"] = "紫色龙",
         ["Orange Pegasus"] = "橙色飞马",
         ["Blue Pheonix"] = "蓝色凤凰",
-        ["Supernova"] = "超新星",
-        ["Ultra Inferno"] = "超能地狱火",
-        ["Astral Electro"] = "星界电光",
-        ["Dark Electro"] = "黑暗电光",
-        ["Ultra Mirage"] = "超级幻影",
-        ["Power Lightning"] = "能量闪电",
-        ["Red Dragon"] = "红色火龙",
+        ["Red Dragon"] = "红色龙",
         ["Purple Falcon"] = "紫色猎鹰",
         ["Blue Firecaster"] = "蓝色释火者",
         ["Golden Pheonix"] = "金色凤凰",
-        ["Grand Supernova"] = "大超新星",
-        ["Enchanted Mirage"] = "附魔幻影",
-        ["Lightning"] = "闪电",
-        ["Unstable Mirage"] = "不稳定幻影",
-        ["Azure Tundra"] = "蔚蓝苔原",
-        ["White Pegasus"] = "白色飞马",
         ["Red Firecaster"] = "红色释火者",
+        ["White Pegasus"] = "白色飞马",
         ["Infernal Dragon"] = "地狱火龙",
-        ["Inferno"] = "地狱火",
-        ["Muscle King"] = "肌肉之王",
-        ["Dark Lightning"] = "黑暗闪电",
-        ["Eternal Megastrike"] = "永恒巨型攻击",
-        ["Entropic Blast"] = "熵爆炸",
-        ["White Pheonix"] = "白色凤凰",
         ["Green Firecaster"] = "绿色释火者",
+        ["White Pheonix"] = "白色凤凰",
         ["Magic Butterfly"] = "魔法蝴蝶",
         ["Ultra Birdie"] = "超级小鸟",
-        ["Dark Storm"] = "黑暗风暴",
-        ["Eternal Strike Leviathan"] = "永恒打击利维坦",
-        ["Lightning Strike Phantom"] = "雷击幻影",
-        ["Darkstar Hunter"] = "暗星猎人",
-        ["Golden Viking"] = "黄金维金人",
-        ["Muscle Sensei"] = "肌肉老师",
-        ["Neon Guardian"] = "霓虹守护者",
-        ["Ultimate Supernova Pegasus"] = "终极超新星飞马",
-        ["Dark Legends Manticore"] = "黑暗蝎尾怪传奇",
-        ["Phantom Genesis Dragon"] = "幻影创世龙",
         ["Frostwave Legends Penguin"] = "冰波传奇企鹅",
+        ["Phantom Genesis Dragon"] = "幻影创世龙",
+        ["Dark Legends Manticore"] = "黑暗蝎尾怪传奇",
+        ["Ultimate Supernova Pegasus"] = "终极超新星飞马",
         ["Aether Spirit Bunny"] = "以太仙灵小兔",
         ["Cybernetic Showdown Dragon"] = "赛博对决龙",
-        ["Core Pup"] = "核心小狗",
-        ["Volt Talon"] = "伏特爪",
+        ["Eternal Strike Leviathan"] = "永恒打击巨兽",
+        ["Lightning Strike Phantom"] = "雷击幻影",
+        ["Darkstar Hunter"] = "暗星猎人",
+        ["Golden Viking"] = "黄金维京人",
+        ["Muscle Sensei"] = "肌肉宗师",
+        ["Neon Guardian"] = "霓虹守护者",
+        ["Core Pup"] = "核心幼崽",
+        ["Volt Talon"] = "雷电利爪",
+        ["Reactor Beast"] = "反应炉怪兽",
         ["Plasma Ravager"] = "等离子掠夺者",
-        ["Reactor Beast"] = "反应堆兽",
-        ["Apex Overlord"] = "顶峰霸主",
-        ["Volt Wolf"] = "闪电狼",
-        ["Core Golem"] = "核心魔像",
-        ["Plasma Jelly"] = "等离子果冻",
-        ["Shard Dragon"] = "碎片龙",
-        ["Surge Tiger"] = "爆发老虎",
-        ["Nova Phoenix"] = "新星凤凰",
-        ["Candy Cube"] = "糖果方块",
-        ["Cursed Candle"] = "被诅咒的蜡烛",
-        ["Haunted Lantern"] = "闹鬼灯笼",
+        ["Titan Reactor"] = "泰坦反应堆",
+        ["Apex Overlord"] = "巅峰霸主",
+        ["Smiley"] = "笑脸",
+        ["Mr. Serious"] = "严肃先生",
+        ["A. Gnatomy"] = "解剖学",
+        ["Mask Of Gold"] = "黄金面具",
+        ["Sir Flame"] = "火焰先生",
+        ["Sky Hawk"] = "天空猎鹰",
+        ["Alien Girl"] = "外星女孩",
+        ["Green-Fly"] = "绿蝇",
+        ["Ice Ice"] = "冰冰",
+        ["Slitherman"] = "蛇人",
+        ["Hank"] = "汉克",
         ["Gold Warrior"] = "黄金战士",
-        ["Bone Block"] = "骨块",
-        ["Coffin Crawler"] = "棺材爬行者",
-        ["Jack o Block"] = "杰克之块",
-        ["Ares Ironfang"] = "阿瑞斯铁牙",
-        ["Atlas Titan"] = "阿特拉斯泰坦",
-        ["Hades Ember"] = "哈迪斯之焰",
-        ["Hercules Cub"] = "大力神幼崽",
-        ["Soul Reaper"] = "灵魂收割者",
-        ["Catwitch"] = "猫女巫",
-        ["Doom Raven"] = "末日乌鸦",
-        ["Eye of Tormen"] = "折磨之眼",
-        ["Venom Pumpki"] = "毒液南瓜",
-        ["Inferno Pumpkin"] = "炼狱南瓜",
-        ["Chained Spirit"] = "被锁链之魂",
-        ["Shadow Ba"] = "暗影之杖",
-        ["Moonlight"] = "月光",
-        ["Ridable Dragon Mount"] = "可骑乘的龙座椅",
-        ["Alien Buddy"] = "外星伙伴",
-        ["Voidling"] = "虚空人",
-        ["Meteor beast"] = "流星兽",
-        ["Cosmic Overlord"] = "宇宙霸主",
-        ["Guardian Guardian"] = "银河守护者",
-        ["UFO Drone"] = "不明飞行物无人机",
-        ["Ethereal Emperor"] = "神秘皇帝",
-        ["Inferno Unicorn"] = "炼狱独角兽",
-        ["Powercore Hound"] = "力量核心猎犬",
-        ["Titanium Hydra"] = "肽液压泵",
-        ["Omega Overlord"] = "欧米茄霸主",
-        ["Tribal Overlord"] = "部落霸主",
-        ["Swift Samurai"] = "快速武士",
-        ["Mighty Monster"] = "强大的怪兽",
-        ["Wild Wizard"] = "狂野巫师",
-        ["Flaming Hedgehog"] = "火焰刺猬",
-        ["Voltaic Falcon"] = "伏特猎鹰",
-        ["Magical Pegasus"] = "魔法飞马",
-        ["Electro Bunny"] = "电光兔子",
-        ["Tundra Dragon"] = "冻土龙",
-        ["The King of Coffins"] = "棺材之王",
-        ["Eclipse Devourer"] = "日蚀吞噬者",
-        ["The aura of a supernatural lord"] = "灵异霸主光环",
-        ["Jungle Captain"] = "丛林船长",
-        ["Flame Lord"] = "火焰领主",
-        ["Olympic champion"] = "奥林匹克冠军",
-        ["Infernal Steed"] = "狱之马",
-        ["Pumpkin Aura"] = "南瓜光环",
-        ["Overdrive Aura"] = "加速光环",
-        ["Vampire Aura"] = "吸血鬼光环",
-        ["Zeus Thunderstorm"] = "宙斯雷暴",
-        ["Hades Soulfire"] = "哈迪斯灵魂之火",
-        ["Prismcore Hound"] = "棱镜核心猎犬",
-        ["Common Boss Pet"] = "普通头目宠物",
-        ["Rare Boss Pet"] = "稀有头目宠物",
-        ["Rainbow Boss Pet"] = "彩虹头目宠物",
-        ["Mythic Boss Pet"] = "神话头目宠物",
-        ["Legendary Boss Pet"] = "传奇头目宠物",
-        ["Epic Boss Pet"] = "史诗级头目宠物",
-        ["Common Aura"] = "普通光环",
-        ["Rare Aura"] = "稀有光环",
-        ["Rainbow Aura"] = "彩虹光环",
-        ["Epic Aura"] = "史诗光环",
-        ["Legendary Aura"] = "传奇光环",
-        ["Mythic Aura"] = "神话光环",
-        ["Zeus Spark"] = "宙斯火花",
-        ["Eclipse Wyrm"] = "日蚀巨龙",
-        ["Lunar Slug"] = "月球蜗牛",
+        ["Boy Wonder"] = "神奇少年",
+        ["Chops"] = "砍击",
+        ["Masked Marksman"] = "蒙面神射手",
+        ["Screaming Bones"] = "尖叫的骨头",
+        ["Cool Guy Larry"] = "酷哥拉里",
+        ["Spore Beast"] = "孢子兽",
+        ["Rift Hydra"] = "裂缝九头蛇",
+        ["Phase Mantis"] = "相位螳螂",
         ["Nebula Moth"] = "星云之蛾",
         ["Orbit Jelly"] = "轨道凝胶",
-        ["Phase Mantis"] = "相位螳螂",
-        ["Rift Hydra"] = "裂缝九头蛇",
-        ["Spore Beast"] = "孢子兽",
+        ["Eclipse Wyrm"] = "日蚀巨龙",
+        ["Haunted Lantern"] = "闹鬼灯笼",
+        ["Candy Cube"] = "糖果立方体",
+        ["Cursed Candle"] = "被诅咒的蜡烛",
+        ["Jack o Block"] = "杰克方块",
+        ["Bone Block"] = "骨头块",
+        ["Coffin Crawler"] = "棺材爬行者",
+        ["Volt Wolf"] = "闪电狼",
+        ["Core Golem"] = "核心魔像",
+        ["Plasma Jelly"] = "等离子凝胶",
+        ["Surge Tiger"] = "狂潮虎",
+        ["Shard Dragon"] = "碎片龙",
+        ["Nova Phoenix"] = "新星凤凰",
+        ["Rime Fox"] = "霜雪狐",
+        ["Tuskfrost"] = "獠牙冰霜",
+        ["Polaris Owl"] = "波拉里斯猫头鹰",
+        ["Glacier Lynx"] = "冰川山猫",
+        ["Tricefrost Hydra"] = "冰霜九头蛇",
+        ["Aurora Sovereign"] = "极光之王",
+        ["Snowcap Penguin"] = "雪帽企鹅",
+        ["Gingerbread Bear"] = "姜饼熊",
+        ["Peppermint Fox"] = "薄荷狐狸",
+        ["Sleighrunner Cub"] = "雪橇跑手幼崽",
+        ["Holly Reindeer"] = "冬青驯鹿",
+        ["Giftbox Mimic"] = "礼品盒模仿者",
+        ["Snowball Yeti"] = "雪球雪人",
+        ["Frostbite Dragon"] = "冻伤之龙",
+        ["North Star Leviathan"] = "北极之星巨兽",
+        ["Common Boss Pet"] = "普通BOSS宠物",
+        ["Rare Boss Pet"] = "稀有BOSS宠物",
+        ["Epic Boss Pet"] = "史诗级BOSS宠物",
+        ["Legendary Boss Pet"] = "传奇BOSS宠物",
+        ["Mythic Boss Pet"] = "神话级BOSS宠物",
+        ["Rainbow Boss Pet"] = "彩虹BOSS宠物",
+        ["Marshmallow Mouse"] = "棉花糖老鼠",
+        ["Frosted Cookie Fox"] = "冰霜饼干狐狸",
+        ["Polar Owl"] = "极地猫头鹰",
+        ["Glacier Wyrm"] = "冰川巨蟒",
+        ["Wind-up Stag"] = "发条雄鹿",
+        ["Peppermint Griffin"] = "薄荷狮鹫",
+        ["Shadow Ram"] = "暗影公羊",
+        ["Chainfang Wyvern"] = "链牙飞龙",
+        ["Astral Starlion"] = "星界星狮",
+        ["Winter Seraph"] = "冬季炽天使",
+        ["Peppermint Pup"] = "薄荷小狗",
+        ["Royal Icing Drake"] = "皇家糖霜巨龙",
+        ["Sugarplum Phoenix"] = "糖梅凤凰",
+        ["Gingerbread Sovereign"] = "姜饼之王",
+        ["Inferno Pumpkin"] = "地狱南瓜",
+        ["Chained Spirit"] = "被锁链束缚的灵魂",
+        ["Shadow Bat"] = "暗影蝙蝠",
+        ["Venom Pumpkin"] = "毒液南瓜",
+        ["Soul Reaper"] = "灵魂收割者",
+        ["Doom Raven"] = "末日乌鸦",
+        ["Catwitch"] = "猫巫师",
+        ["Eye of Torment"] = "折磨之眼",
         ["Cosmic Invader"] = "宇宙入侵者",
-        ["UFO Bot"] = "不明飞行机器人",
         ["Alien Slime"] = "外星史莱姆",
+        ["UFO Bot"] = "不明飞行物机器人",
+        ["Galactic Overlord"] = "银河霸主",
+        ["Lunar Slug"] = "月球蜗牛",
+        ["UFO Axolotl"] = "不明飞行物蝾螈",
+        ["Hercules Cub"] = "大力神幼崽",
+        ["Atlas Titan"] = "阿特拉斯泰坦",
+        ["Hades Ember"] = "哈迪斯之焰",
+        ["Ares Ironfang"] = "阿瑞斯铁牙",
+        ["Poseidon Tide"] = "波塞冬之潮",
+        ["Zeus Spark"] = "宙斯之火花",
+        ["Dark Kitty"] = "黑暗小猫",
+        ["Blazestone"] = "炽焰石",
+        ["Champion Eagle"] = "冠军之鹰",
+        ["Champion Lion"] = "冠军狮子",
+        ["Holoway Dragon"] = "霍洛威龙",
+        ["Infernal Steed"] = "地狱坐骑",
+        ["Overcharged Golem"] = "超充魔像",
+        ["Leaf Chameleon"] = "叶子变色龙",
+        ["Moonlight Fox"] = "月光狐狸",
+        ["Prismcore Hound"] = "棱镜核心猎犬",
+        ["Radio Rat"] = "无线电老鼠",
+        ["Sludge Croc"] = "污泥鳄鱼",
+        ["Toxic Hound"] = "剧毒犬",
+        ["Biohazard Ape"] = "生化猿",
+        ["Nuclear Hydra"] = "核能九头蛇",
+        ["Biohazard Overlord"] = "生化霸主",
+        ["Solar Cub"] = "太阳小熊",
+        ["Nebula Lion"] = "星云狮子",
+        ["Orbital Hawk"] = "轨道猎鹰",
+        ["Planet Bull"] = "星球公牛",
+        ["Solar Dragon"] = "太阳龙",
+        ["Eclipse Overlord"] = "日蚀之王",
+        ["Alien Buddy"] = "外星伙伴",
+        ["Voidling"] = "虚空幼灵",
+        ["Meteor Beast"] = "流星兽",
+        ["Cosmic Overlord"] = "宇宙霸主",
+        ["Galactic Guardian"] = "银河守护者",
+        ["UFO Drone"] = "UFO无人机",
+        ["Ethereal Emperor"] = "虚幻皇帝",
+        ["Wind-Up Buddy"] = "发条伙伴",
+        ["Patchwork Teddy"] = "拼布泰迪熊",
+        ["Arcade Overlord"] = "街机霸主",
+        ["Toy Trooper"] = "玩具战士",
+        ["Jack-in-the-Box"] = "盒子里的杰克",
+        ["Mummy Chest"] = "木乃伊宝箱",
+        ["Shadow Spider"] = "暗影蜘蛛",
+        ["Nex Chest"] = "Nex宝箱",
+        ["Ghost Brick"] = "幽灵砖块",
+        ["Cherry Bear"] = "樱桃熊",
+        ["Peach Ring Bunny"] = "桃环兔子",
+        ["Cola Tiger"] = "可乐老虎",
+        ["Sour Gator"] = "酸味鳄鱼",
+        ["Blueberry Shark"] = "蓝莓鲨鱼",
+        ["Grape Jelly Bat"] = "葡萄果冻棒",
+        ["Rainbow Gummy Unicorn"] = "彩虹软糖独角兽",
+        ["Charge Bull"] = "冲锋公牛",
+        ["Party Burro"] = "派对小驴",
+        ["Confetti Chameleon"] = "彩屑变色龙",
+        ["Sugarfin Shark"] = "糖鳍鲨",
+        ["Prism Pea"] = "棱镜豌豆",
+        ["Emperor Dragon"] = "皇帝龙",
+        ["Cranberry Ram"] = "蔓越莓公羊",
+        ["Piecrust Turtle"] = "饼皮龟",
+        ["Cornbread Hamster"] = "玉米面包仓鼠",
+        ["Mapleback Stag"] = "枫背雄鹿",
+        ["Cornucopia Drake"] = "丰饶之龙",
+        ["Iron Gobbler"] = "钢铁吞噬者",
+        ["Inferno Drake"] = "炼狱飞龙",
+        ["Omega Emperor"] = "欧米茄皇帝",
+        ["Prism Exchange Hydra"] = "棱镜交换九头蛇",
+        ["Glacial Krampus"] = "冰川克拉姆巴斯",
+        ["Frostfire Reindeer"] = "冰火驯鹿",
+        ["Gingerbread Titan"] = "姜饼泰坦",
+        ["Celestial Christmas Dragon"] = "天界圣诞之龙",
+        ["Chaos Sorcerer"] = "混沌术士",
+        ["Coffin Sovereign"] = "棺材之王",
+        ["Eclipse Devourer"] = "日蚀吞噬者",
+        ["Electro Bunny"] = "电光小兔",
+        ["Flame Lord"] = "火焰之王",
+        ["Flaming Hedgehog"] = "烈焰刺猬",
+        ["Gilded Trade Dragon"] = "镀金贸易龙",
+        ["Inferno Unicorn"] = "炼狱独角兽",
+        ["Jungle Captain"] = "丛林队长",
+        ["Magical Pegasus"] = "魔法飞马",
+        ["Mighty Monster"] = "强力怪物",
+        ["Omega Overlord"] = "终极霸主",
+        ["Powercore Hound"] = "能量核心猎犬",
+        ["Sarge"] = "巨人",
+        ["Small Fry"] = "小家伙",
+        ["Speedy Sally"] = "疾速莎莉",
+        ["Spooky Cauldron"] = "诡异坩埚",
+        ["Swift Samurai"] = "迅捷武士",
+        ["Titanium Hydra"] = "钛金九头蛇",
+        ["Tribal Overlord"] = "部落霸主",
+        ["Tundra Dragon"] = "冰原龙",
+        ["Voltaic Falcon"] = "电流猎鹰",
+        ["Wild Wizard"] = "狂野巫师",
+        ["Jelly Egg"] = "果冻蛋",
+        ["Thanksgiving Exclusive Egg"] = "感恩节限定蛋",
+        ["Blue Hedgehog"] = "蓝色刺猬",
+        ["Candy Wisp"] = "糖果精灵",
+        ["Dark Squeak"] = "黑暗尖叫声",
+        ["Green Bunny"] = "绿色兔子",
+        ["Green Hedgehog"] = "绿色刺猬",
+        ["Mushroom Sprout"] = "蘑菇幼苗",
+        ["Orange Birdie"] = "橙色小鸟",
+        ["Pebble Dragon"] = "鹅卵石龙",
+        ["Purple Birdie"] = "紫色小鸟",
+        ["Purple Dog"] = "紫色小狗",
+        ["Purple Kitty"] = "紫色小猫",
+        ["Red Bunny"] = "红色兔子",
+        ["Tan Dog"] = "棕褐色狗",
+        ["White Squeak"] = "白色吱吱声",
+        ["Yellow Squeak"] = "黄色尖叫声",
+        ["Crimson Vampy"] = "猩红吸血鬼",
+        ["Green Golem"] = "绿色魔像",
+        ["Green Vampy"] = "绿色吸血鬼",
+        ["Pink Butterfly"] = "粉色蝴蝶",
+        ["Red Golem"] = "红色魔像",
+        ["Blue Falcon"] = "蓝色猎鹰",
+        ["Golden Angel"] = "金色天使",
+        ["Light Angel"] = "光天使",
+        ["Orange Dragon"] = "橙色龙",
+        ["Orange Falcon"] = "橙色猎鹰",
+        ["Purple Angel"] = "紫色天使",
+        ["Purple Pegasus"] = "紫色飞马",
+        ["Griffin"] = "狮鹫",
+        ["Prismatic Chimera"] = "棱镜奇美拉",
+        ["Red Pheonix"] = "红色凤凰",
+        ["Venom Bloom"] = "毒液花朵",
+        ["Crowned Glory Seraph"] = "加冕荣耀炽天使",
+        ["Crystal Unicorn"] = "水晶独角兽",
+        ["Eclipse Sovereign"] = "日蚀君王",
+        ["Electro Golem"] = "电魔像",
+        ["Golden Champion Phoenix"] = "黄金冠军凤凰",
+        ["Moonlight"] = "月光",
+        ["Quantum Dragon"] = "量子龙",
+        ["Void Dragon"] = "虚空之龙",
+        ["Blue Aura"] = "蓝色光环",
+        ["Green Aura"] = "绿色光环",
+        ["Purple Aura"] = "紫色光环",
+        ["Red Aura"] = "红色光环",
+        ["Yellow Aura"] = "黄色光环",
+        ["Common Aura"] = "普通光环",
+        ["Electro"] = "电光",
+        ["Purple Nova"] = "紫色新星",
+        ["Astral Electro"] = "星界电光",
+        ["Dark Electro"] = "黑暗电光",
+        ["Frostfire Aura"] = "冰火光环",
+        ["Nature's Wrath"] = "大自然之怒",
+        ["Power Lightning"] = "能量闪电",
+        ["Rare Aura"] = "稀有光环",
+        ["Supernova"] = "超新星",
+        ["Ultra Inferno"] = "终极炼狱",
+        ["Ultra Mirage"] = "超级幻影",
+        ["Astral Vortex"] = "星界漩涡",
+        ["Aurora Crown"] = "极光王冠",
+        ["Azure Tundra"] = "蔚蓝冰原",
+        ["Celestial Ascension"] = "天界晋升",
+        ["Cookie Crumble"] = "饼干碎屑",
+        ["Cursed Chains"] = "被诅咒的锁链",
+        ["Enchanted Mirage"] = "附魔幻影",
+        ["Frozen Halo"] = "冰冻光环",
+        ["Grand Supernova"] = "伟大超新星",
+        ["Ice Sculptor's Halo"] = "冰雕塑师的光环",
+        ["Lightning"] = "闪电",
+        ["Peppermint Parade"] = "薄荷花车盛大游行",
+        ["Peppermint Vortex"] = "薄荷漩涡",
+        ["Sugar Rush"] = "糖分狂潮",
+        ["Unstable Mirage"] = "不稳定幻影",
+        ["Blizzard Titan"] = "暴风雪泰坦",
+        ["Dark Lightning"] = "黑暗闪电",
+        ["Dark Storm"] = "黑暗风暴",
+        ["Entropic Blast"] = "熵能爆裂",
+        ["Epic Aura"] = "史诗光环",
+        ["Eternal Megastrike"] = "永恒巨击",
+        ["Hades Soulfire"] = "哈迪斯灵魂之火",
+        ["Harvest Breeze"] = "丰收之风",
+        ["Harvest Crown"] = "丰收王冠",
+        ["Haunted Overlord Aura"] = "灵异霸主光环",
+        ["Inferno"] = "地狱火",
+        ["Legendary Aura"] = "传奇光环",
         ["Mothership Reactor"] = "母舰反应堆",
-        ["Galactic Overlord"] = "银河霸主"
+        ["Muscle King"] = "肌肉之王",
+        ["Mythic Aura"] = "神话光环",
+        ["North Star Ascension"] = "北极之星升天",
+        ["Olympian Champion"] = "奥林匹克冠军",
+        ["Omega Ascension"] = "欧米茄之升",
+        ["Overdrive Aura"] = "超载光环",
+        ["Poseidon's Wrath"] = "波塞冬之怒",
+        ["Prism Exchange"] = "棱镜兑换",
+        ["Pumpkin Aura"] = "南瓜光环",
+        ["Rainbow Aura"] = "彩虹光环",
+        ["Spooky Aura"] = "恐怖光环",
+        ["Sugar Star Ascension"] = "糖果之星的崛起",
+        ["Vampire Aura"] = "吸血鬼光环",
+        ["Voltage Aura"] = "电能光环",
+        ["Zeus Thunderstorm"] = "宙斯雷暴",
+        ["GoldenBarbell"] = "黄金杠铃",
+        ["PurplePullups"] = "紫色引体向上",
+        ["Concrete Barbell"] = "混凝土哑铃",
+        ["Gingerbread Barbell"] = "姜饼杠铃",
+        ["Halloween Barbell"] = "万圣节杠铃",
+        ["Harvest Feast Barbell"] = "丰收集宴杠铃",
+        ["Hell Barbell"] = "地狱杠铃",
+        ["Permafrost Barbell"] = "永久冻土杠铃",
+        ["Sleigh Barbell"] = "雪橇杠铃",
+        ["Heavenly Dumbbell"] = "天界哑铃",
+        ["Alien Bar"] = "外星酒吧",
+        ["Apollo Sunforge Barbell"] = "阿波罗太阳熔炼杠铃",
+        ["Ares Warforge Barbell"] = "阿瑞斯战争锻造杠铃",
+        ["Cookie Crunch Dumbbell"] = "曲奇脆化哑铃",
+        ["Crystal Handweight"] = "水晶哑铃",
+        ["Frostforged Dumbbell"] = "冰霜锻造哑铃",
+        ["Halloween Weight"] = "万圣节重量",
+        ["Peppermint Dumbbell"] = "薄荷哑铃",
+        ["Snowglobe Dumbbell"] = "雪景球哑铃",
+        ["Hercules Lionbells"] = "大力神狮铃铛",
+        ["Plasma Dumbbell"] = "等离子哑铃",
+        ["Poseidon Tideweight"] = "波塞冬潮汐之重",
+        ["Gem Treadmill"] = "宝石跑步机",
+        ["Halloween Treadmill"] = "万圣节跑步机",
+        ["Reindeer Express"] = "驯鹿快车",
+        ["Toy Soldier Treadmill"] = "玩具士兵跑步机",
+        ["Alien Treadmill"] = "外星跑步机",
+        ["Hades Infernal Track"] = "哈迪斯地狱赛道",
+        ["Zeus Stormrunner Treadmill"] = "宙斯风暴跑者跑步机",
+        ["Lava Treadmill"] = "熔岩跑步机",
+        ["Enchanted Pullup Bar"] = "魔法引体向上杠",
+        ["Halloween Pullups"] = "万圣节引体向上",
+        ["Obsidian Pull-Up"] = "黑曜石引体杆",
+        ["Alien Pull-Up Bar"] = "外星人引体杆",
+        ["Atlas Titan Pull-Up Bar"] = "阿特拉斯泰坦引体杆",
+        ["Hermes Skyframe Pull-Up Bar"] = "赫尔墨斯天空框架引体杆",
+        ["Celestial Bench Press"] = "天界卧推",
+        ["Gilded Gingerbread Bench"] = "镀金姜饼长椅",
+        ["The aura of a supernatural lord"] = "灵异霸主光环",
+        ["Cookie Crumble Aura"] = "饼干碎屑光环",
+        ["Sugar Star Ascension Aura"] = "糖果之星晋阶光环",
     }
     local function getDisplayName(itemInstance)
         if not itemInstance then return "" end
@@ -6125,12 +7235,25 @@ do
         local ev = item:FindFirstChild("evolved")
         return ev ~= nil and ev:IsA("BoolValue") and ev.Value == true
     end
+    local compactSkinMap = nil
+    local function lookupSkinTranslation(name)
+        if not name then return nil end
+        local v = translationMap[name]
+        if v then return v end
+        if not compactSkinMap then
+            compactSkinMap = {}
+            for k, val in pairs(translationMap) do
+                compactSkinMap[(k:lower():gsub("[^%w]", ""))] = val
+            end
+        end
+        return compactSkinMap[(name:lower():gsub("[^%w]", ""))]
+    end
     local function toChinese(name, itemType)
         local cacheKey = (itemType or "pet") .. "_" .. name
         if itemNameCache[cacheKey] then
             return itemNameCache[cacheKey]
         end
-        local translated = translationMap[name]
+        local translated = lookupSkinTranslation(name)
         if translated then
             itemNameCache[cacheKey] = translated
             return translated
@@ -6185,6 +7308,7 @@ do
         local allAuras = {}
         local petCounts = {}
         local auraCounts = {}
+        local skinCounts = {}
         pcall(function()
             local plr = Players.LocalPlayer
             local pf = plr:FindFirstChild("petsFolder")
@@ -6217,10 +7341,25 @@ do
                 end
             end
         end)
-        return allPets, allAuras, petCounts, auraCounts
+        pcall(function()
+            local plr = Players.LocalPlayer
+            local sf = plr:FindFirstChild("machineSkinsFolder")
+            if sf then
+                for _, folderName in ipairs(skinFolders) do
+                    local folder = sf:FindFirstChild(folderName)
+                    if folder then
+                        for _, skin in ipairs(folder:GetChildren()) do
+                            local name = skin.Name
+                            skinCounts[name] = (skinCounts[name] or 0) + 1
+                        end
+                    end
+                end
+            end
+        end)
+        return allPets, allAuras, petCounts, auraCounts, skinCounts
     end
     local function getStatsText()
-        local allPets, allAuras = getAllItems()
+        local allPets, allAuras, _, _, skinCounts = getAllItems()
         local lines = {}
         local petMap, auraMap = {}, {}
         for _, p in ipairs(allPets) do
@@ -6245,8 +7384,11 @@ do
         for name, t in pairs(auraMap) do
             table.insert(lines, "[环]" .. toChinese(name, "aura") .. " x" .. t.total .. " (已进化 " .. t.evolved .. " / 未进化 " .. (t.total - t.evolved) .. ")")
         end
+        for name, count in pairs(skinCounts) do
+            table.insert(lines, "[皮]" .. toChinese(name, "skin") .. " x" .. count)
+        end
         if #lines == 0 then
-            return "暂无宠物与光环"
+            return "暂无宠物/光环/皮肤"
         end
         table.sort(lines)
         return table.concat(lines, "\n")
@@ -6290,7 +7432,7 @@ do
         return list
     end
     local function getSellList()
-        local _, _, petCounts, auraCounts = getAllItems()
+        local _, _, petCounts, auraCounts, skinCounts = getAllItems()
         local list = {}
         sellItemMap = {}
         for name, count in pairs(petCounts) do
@@ -6302,6 +7444,11 @@ do
             local text = "[环]" .. toChinese(name, "aura") .. " (x" .. count .. ")"
             table.insert(list, text)
             sellItemMap[text] = {type = "aura", name = name}
+        end
+        for name, count in pairs(skinCounts) do
+            local text = "[皮]" .. toChinese(name, "skin") .. " (x" .. count .. ")"
+            table.insert(list, text)
+            sellItemMap[text] = {type = "skin", name = name}
         end
         if #list == 0 then
             table.insert(list, "无项目")
@@ -6381,6 +7528,17 @@ do
         end)
         return found
     end
+    local function hasSkin(name)
+        local sf = Players.LocalPlayer:FindFirstChild("machineSkinsFolder")
+        if not sf then return false end
+        for _, folderName in ipairs(skinFolders) do
+            local folder = sf:FindFirstChild(folderName)
+            if folder and folder:FindFirstChild(name) then
+                return true
+            end
+        end
+        return false
+    end
     local function refreshAll()
         itemNameCache = {}
         local petText = getStatsText()
@@ -6409,7 +7567,7 @@ do
         end
     end
     petStatsDisplay = Tab:Paragraph({
-        Title = "宠物与光环统计",
+        Title = "统计",
         Desc = "检测中...",
     })
     task.spawn(function()
@@ -6473,8 +7631,10 @@ do
             if info then
                 if info.type == "pet" then
                     selectedSellInstance = findPetInstance(info.name)
-                else
+                elseif info.type == "aura" then
                     selectedSellInstance = findAuraInstance(info.name)
+                else
+                    selectedSellInstance = nil
                 end
             else
                 selectedSellInstance = nil
@@ -6513,6 +7673,11 @@ do
                                         local Event = ReplicatedStorage:WaitForChild("rEvents").sellPowerUpEvent
                                         Event:FireServer("sellPowerUp", selectedSellInstance)
                                     end
+                                end
+                            elseif info.type == "skin" then
+                                if hasSkin(info.name) then
+                                    local Event = ReplicatedStorage:WaitForChild("rEvents"):WaitForChild("machineSkinRemote")
+                                    Event:InvokeServer("sell", info.name)
                                 end
                             end
                         end)
@@ -6575,6 +7740,35 @@ do
         if not rEvents then return nil end
         return rEvents:FindFirstChild("freeGiftClaimRemote")
     end
+    local function getAdventMaxDay()
+        local maxDay = 0
+        local playerGui = Players.LocalPlayer:FindFirstChild("PlayerGui")
+        if playerGui then
+            pcall(function()
+                for _, gui in ipairs(playerGui:GetChildren()) do
+                    local gName = gui.Name:lower()
+                    if gName:find("advent") or gName:find("calendar") or gName:find("calender") then
+                        for _, d in ipairs(gui:GetDescendants()) do
+                            local n = d.Name:match("[Dd]ay%s*(%d+)")
+                            if not n and (d:IsA("TextLabel") or d:IsA("TextButton")) then
+                                n = d.Text:match("[Dd]ay%s*(%d+)")
+                            end
+                            if n then
+                                local num = tonumber(n)
+                                if num and num > maxDay then
+                                    maxDay = num
+                                end
+                            end
+                        end
+                    end
+                end
+            end)
+        end
+        if maxDay == 0 then
+            maxDay = 365
+        end
+        return maxDay
+    end
     Tab:Toggle({
         Title = "自动领取在线奖励",
         Default = false,
@@ -6600,12 +7794,13 @@ do
                         local rEvents = ReplicatedStorage:FindFirstChild("rEvents")
                         local adventEvent = rEvents and rEvents:FindFirstChild("adventCalendarRemote")
                         if adventEvent then
-                            for day = 1, 18 do
+                            local maxDay = getAdventMaxDay()
+                            for day = 1, maxDay do
                                 if not autoClaimGift then break end
                                 pcall(function()
                                     adventEvent:InvokeServer("claim", day)
                                 end)
-                                task.wait(0.15)
+                                task.wait(0.08)
                             end
                         end
                         task.wait(0.8)
