@@ -4032,6 +4032,24 @@ do
     local function getBossIconTimeText()
         local textResult = ""
         pcall(function()
+            local playerGui = Players.LocalPlayer:FindFirstChild("PlayerGui")
+            if playerGui then
+                local rightSideGui = playerGui:FindFirstChild("rightSideGui")
+                local boostsPanel = rightSideGui and rightSideGui:FindFirstChild("boostsPanel")
+                local bossEvent = boostsPanel and boostsPanel:FindFirstChild("BossEvent")
+                local timer = bossEvent and bossEvent:FindFirstChild("Timer")
+                if timer and timer:IsA("TextLabel") then
+                    local timeMatch = timer.Text:match("%d+:%d+:%d+") or timer.Text:match("%d+:%d+")
+                    if timeMatch then
+                        textResult = timeMatch
+                    end
+                end
+            end
+        end)
+        if textResult ~= "" then
+            return textResult
+        end
+        pcall(function()
             local events = workspace:FindFirstChild("Events")
             local arena = events and events:FindFirstChild("BossArena")
             if arena then
@@ -5232,18 +5250,46 @@ do
         end
     })
     local CHRISTMAS_BOSSES = {
-        { key = "Cookie Crusher", label = "饼干粉碎器" },
-        { key = "Frostfang Yeti", label = "冰牙雪人" },
-        { key = "Peppermint Commander", label = "薄荷之王指挥官" },
-        { key = "Krampus Warlord", label = "克拉姆普斯战争领主" },
-        { key = "North Star Titan", label = "极之星泰坦" },
-    }
-    local christmasBossOffsets = {
-        ["Cookie Crusher"] = 0,
-        ["Frostfang Yeti"] = 0,
-        ["Peppermint Commander"] = 0,
-        ["Krampus Warlord"] = 0,
-        ["North Star Titan"] = 0,
+        {
+            key = "Cookie Crusher",
+            label = "饼干粉碎器",
+            tier = 1,
+            keywords = { "cookie", "crate", "饼干" },
+            height = 110,
+            tpCFrame = CFrame.new(-19374.4336, 161.079651, -18000.9551, -0.108495086, -2.49924348e-08, -0.994096994, 6.70175648e-09, 1, -2.58722661e-08, 0.994096994, -9.46920942e-09, -0.108495086),
+        },
+        {
+            key = "Frostfang Yeti",
+            label = "冰牙雪人",
+            tier = 2,
+            keywords = { "frost", "yeti", "冰牙", "雪人" },
+            height = 120,
+            tpCFrame = CFrame.new(-20561.2852, 222.20047, -17690.8809, 0.596691728, 2.20478977e-08, 0.802470565, -1.03815466e-07, 1, 4.97188708e-08, -0.802470565, -1.12975691e-07, 0.596691728),
+        },
+        {
+            key = "Peppermint Commander",
+            label = "薄荷之王指挥官",
+            tier = 3,
+            keywords = { "peppermint", "薄荷" },
+            height = 140,
+            tpCFrame = CFrame.new(-19538.3926, 289.207886, -17330.5488, 0.281893045, 2.6225716e-10, -0.959445834, 1.35854594e-09, 1, 6.72494282e-10, 0.959445834, -1.49302271e-09, 0.281893045),
+        },
+        {
+            key = "Krampus Warlord",
+            label = "克拉姆普斯战争领主",
+            tier = 4,
+            keywords = { "krampus", "克拉姆" },
+            height = 150,
+            tpCFrame = CFrame.new(-20502.1953, 359.807892, -17108.9688, 0.512925267, -3.62404577e-08, 0.858433247, -2.00035899e-08, 1, 5.41693872e-08, -0.858433247, -4.49565967e-08, 0.512925267),
+        },
+        {
+            key = "North Star Titan",
+            label = "极之星泰坦",
+            tier = 5,
+            keywords = { "north", "star", "极之星", "泰坦" },
+            height = 160,
+            tpCFrame = CFrame.new(-20230.998, 442.507629, -16806.1582, -0.0941122621, -1.00472739e-07, -0.9955616, -1.67276308e-08, 1, -9.93393741e-08, 0.9955616, 7.30433447e-09, -0.0941122621),
+        },
     }
     local christmasBossCache = {}
     local lastChristmasBossSearch = 0
@@ -5283,6 +5329,191 @@ do
         end
         refreshChristmasBossCache()
         return christmasBossCache[key]
+    end
+    local function matchAnyKeyword(str, keywords)
+        if type(str) ~= "string" then
+            return false
+        end
+        local low = str:lower()
+        for _, kw in ipairs(keywords) do
+            if low:find(kw:lower(), 1, true) then
+                return true
+            end
+        end
+        return false
+    end
+    local function isOpenActionText(prompt)
+        local act = (prompt.ActionText or ""):lower()
+        if act == "" then
+            return true
+        end
+        if act:find("open", 1, true) or act:find("打开", 1, true) then
+            return true
+        end
+        if act:find("view", 1, true) or act:find("查看", 1, true) then
+            return false
+        end
+        return true
+    end
+    local function getPromptPart(prompt)
+        if not prompt then
+            return nil
+        end
+        local cur = prompt.Parent
+        for _ = 1, 4 do
+            if not cur then
+                break
+            end
+            if cur:IsA("BasePart") then
+                return cur
+            end
+            cur = cur.Parent
+        end
+        return getRootPart(prompt.Parent)
+    end
+    local function findChristmasRewardPrompt(entry)
+        local gym = workspace:FindFirstChild("ChristmasGym")
+        local markers = gym and gym:FindFirstChild("Markers")
+        local function scanContainerForOpenPrompt(container, requireKeyword)
+            if not container then
+                return nil, nil
+            end
+            for _, d in ipairs(container:GetDescendants()) do
+                if d:IsA("ProximityPrompt") and d.Enabled then
+                    if requireKeyword then
+                        local objText = d.ObjectText or ""
+                        if not matchAnyKeyword(objText, entry.keywords) then
+                            continue
+                        end
+                    end
+                    if isOpenActionText(d) then
+                        return d, getPromptPart(d)
+                    end
+                end
+            end
+            return nil, nil
+        end
+        if markers then
+            local chestSpot = markers:FindFirstChild("BossArena_T" .. entry.tier .. "_ChestSpot")
+            local p, part = scanContainerForOpenPrompt(chestSpot, false)
+            if p then
+                return p, part
+            end
+            local bossSpawn = markers:FindFirstChild("BossArena_T" .. entry.tier .. "_BossSpawn")
+            p, part = scanContainerForOpenPrompt(bossSpawn, false)
+            if p then
+                return p, part
+            end
+            p, part = scanContainerForOpenPrompt(markers, true)
+            if p then
+                return p, part
+            end
+        end
+        for _, d in ipairs(workspace:GetDescendants()) do
+            if d:IsA("ProximityPrompt") and d.Enabled then
+                if d.Name == "christmasBossChestPrompt" or d.Name == "christmasBossRewardsPrompt" then
+                    local full = d:GetFullName()
+                    if full:find("BossArena_T" .. entry.tier, 1, true) or matchAnyKeyword(d.ObjectText or "", entry.keywords) then
+                        if isOpenActionText(d) then
+                            return d, getPromptPart(d)
+                        end
+                    end
+                end
+            end
+        end
+        return nil, nil
+    end
+    local function fireGuiClick(btn)
+        if not btn or not btn:IsA("GuiObject") then
+            return
+        end
+        pcall(function()
+            if firesignal then
+                pcall(function() firesignal(btn.MouseButton1Click) end)
+                pcall(function() firesignal(btn.MouseButton1Down) end)
+                pcall(function() firesignal(btn.MouseButton1Up) end)
+                pcall(function() firesignal(btn.Activated) end)
+            end
+        end)
+        pcall(function()
+            local vim = game:GetService("VirtualInputManager")
+            local pos = btn.AbsolutePosition + btn.AbsoluteSize * 0.5
+            vim:SendMouseMoveEvent(pos.X, pos.Y, game)
+            task.wait(0.02)
+            vim:SendMouseButtonEvent(pos.X, pos.Y, 1, true, game, 1)
+            task.wait(0.05)
+            vim:SendMouseButtonEvent(pos.X, pos.Y, 1, false, game, 1)
+        end)
+    end
+    local function closeRewardPreview()
+        pcall(function()
+            local pg = Players.LocalPlayer:FindFirstChild("PlayerGui")
+            local screen = pg and pg:FindFirstChild("BossRewardsScreenRuntime")
+            if screen and screen.Enabled then
+                local xBtn = screen:FindFirstChild("Close", true)
+                if not xBtn then
+                    for _, d in ipairs(screen:GetDescendants()) do
+                        if d:IsA("GuiButton") and (d.Name:lower():find("close") or d.Name:lower():find("exit")) then
+                            xBtn = d
+                            break
+                        end
+                    end
+                end
+                if xBtn then
+                    fireGuiClick(xBtn)
+                end
+            end
+        end)
+    end
+    local function triggerChristmasReward(entry)
+        local char, humanoid, root = getLocalCharacter()
+        if not char or not root then
+            return false
+        end
+        local success = false
+        for attempt = 1, 3 do
+            local prompt, part = findChristmasRewardPrompt(entry)
+            if not prompt or not part then
+                task.wait(0.2)
+            elseif not prompt.Enabled or not isOpenActionText(prompt) then
+                success = true
+                break
+            else
+                local targetPos = part.Position + Vector3.new(0, 3, 0)
+                pcall(function()
+                    root.Anchored = true
+                    root.CFrame = CFrame.new(targetPos)
+                    root.AssemblyLinearVelocity = Vector3.zero
+                    root.AssemblyAngularVelocity = Vector3.zero
+                end)
+                task.wait(0.15)
+                pcall(function()
+                    if fireproximityprompt then
+                        fireproximityprompt(prompt)
+                    else
+                        prompt:InputHoldBegin()
+                        task.wait(prompt.HoldDuration or 0)
+                        prompt:InputHoldEnd()
+                    end
+                end)
+                task.wait(0.25)
+                closeRewardPreview()
+                local checkPrompt = findChristmasRewardPrompt(entry)
+                if not checkPrompt or not checkPrompt.Enabled or not isOpenActionText(checkPrompt) then
+                    success = true
+                    break
+                end
+            end
+        end
+        pcall(function()
+            if root and root.Parent then
+                root.CFrame = entry.tpCFrame
+                root.AssemblyLinearVelocity = Vector3.zero
+                root.AssemblyAngularVelocity = Vector3.zero
+                root.Anchored = false
+            end
+        end)
+        return success
     end
     local function getChristmasBossAnchor(inst, humanoid)
         if not inst then
@@ -5332,14 +5563,13 @@ do
         end
         return { inst = inst, root = anchor, anchor = anchor, key = key, hp = hp, maxHp = maxHp }
     end
-    local function getChristmasTopCFrame(info)
+    local function getChristmasTopCFrame(info, heightOffset)
         if not info or not info.anchor then
             return nil
         end
         local anchor = info.anchor
-        local offsetY = christmasBossOffsets[info.key] or 0
         local baseY = anchor.Position.Y + anchor.Size.Y * 0.5
-        local targetPos = Vector3.new(anchor.Position.X, baseY + offsetY, anchor.Position.Z)
+        local targetPos = Vector3.new(anchor.Position.X, baseY + (heightOffset or 0), anchor.Position.Z)
         local look = anchor.CFrame.LookVector
         local flatLook = Vector3.new(look.X, 0, look.Z)
         if flatLook.Magnitude < 0.01 then
@@ -5360,7 +5590,6 @@ do
                 local lines = {}
                 for _, entry in ipairs(CHRISTMAS_BOSSES) do
                     local info = getChristmasBossInfo(entry.key)
-                    local offset = christmasBossOffsets[entry.key] or 0
                     local status = "不存在"
                     if info then
                         if info.hp and info.maxHp then
@@ -5369,7 +5598,7 @@ do
                             status = "存在"
                         end
                     end
-                    table.insert(lines, entry.label .. ": " .. status .. " | 高度:" .. tostring(offset))
+                    table.insert(lines, entry.label .. ": " .. status .. " | 高度:" .. tostring(entry.height))
                 end
                 christmasBossStatusPara:SetDesc(table.concat(lines, "\n"))
             end)
@@ -5379,17 +5608,6 @@ do
     local function createChristmasBossControls(entry)
         local autoKill = false
         local killThread = nil
-        Tab:Input({
-            Title = entry.label .. "高度",
-            Placeholder = "输入高度偏移",
-            Default = "0",
-            Callback = function(val)
-                local n = tonumber(val)
-                if n then
-                    christmasBossOffsets[entry.key] = n
-                end
-            end
-        })
         Tab:Toggle({
             Title = "自动击杀" .. entry.label,
             Default = false,
@@ -5403,27 +5621,47 @@ do
                 end
                 if state then
                     killThread = task.spawn(function()
+                        local didInitialTp = false
                         local lastChar = nil
                         local respawnWaitUntil = 0
                         local nextAttackTime = 0
+                        local rewardTriggered = false
+                        local lastClaimAttempt = 0
                         while autoKill do
                             local now = os.clock()
                             pcall(function()
                                 local char, humanoid, root = getLocalCharacter()
                                 if char then
-                                    if char ~= lastChar then
-                                        local firstActivation = (lastChar == nil)
+                                    if not didInitialTp then
+                                        pcall(function()
+                                            root.Anchored = true
+                                            root.CFrame = entry.tpCFrame
+                                            root.AssemblyLinearVelocity = Vector3.zero
+                                            root.AssemblyAngularVelocity = Vector3.zero
+                                        end)
+                                        task.wait(0.1)
+                                        pcall(function()
+                                            if root and root.Parent then
+                                                root.Anchored = false
+                                            end
+                                        end)
+                                        didInitialTp = true
                                         lastChar = char
-                                        if not firstActivation then
-                                            respawnWaitUntil = now + 1.5
-                                            nextAttackTime = now + 1.5
-                                        end
+                                        respawnWaitUntil = now + 0.5
+                                        nextAttackTime = now + 0.5
+                                    end
+                                    if char ~= lastChar then
+                                        lastChar = char
+                                        respawnWaitUntil = now + 1.5
+                                        nextAttackTime = now + 1.5
+                                        rewardTriggered = false
                                     end
                                     if now >= respawnWaitUntil then
                                         local targetInfo = getChristmasBossInfo(entry.key)
                                         if targetInfo then
+                                            rewardTriggered = false
                                             humanoid.AutoRotate = false
-                                            local ideal = getChristmasTopCFrame(targetInfo)
+                                            local ideal = getChristmasTopCFrame(targetInfo, entry.height)
                                             if ideal then
                                                 root.CFrame = ideal
                                                 root.AssemblyLinearVelocity = Vector3.zero
@@ -5435,11 +5673,16 @@ do
                                             end
                                         else
                                             humanoid.AutoRotate = true
+                                            if not rewardTriggered and (now - lastClaimAttempt) > 1 then
+                                                lastClaimAttempt = now
+                                                rewardTriggered = triggerChristmasReward(entry)
+                                                nextAttackTime = now + 1
+                                            end
                                         end
                                     end
                                 end
                             end)
-                            task.wait(0.02)
+                            task.wait(0.05)
                         end
                         pcall(function()
                             local _, humanoid = getLocalCharacter()
