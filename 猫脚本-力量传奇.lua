@@ -19,6 +19,7 @@ local Window = WindUI:CreateWindow({
     Theme = "Dark",
     SideBarWidth = 150,
     ScrollBarEnabled = true,
+    HideSearchBar = false,
     Background = "https://raw.githubusercontent.com/maotiandi/Cat-script/1b4e700e090744abe044153ca0f461baf61f6c5c/image_download_1785427315889.jpg",
     BackgroundImageTransparency = 0.5,
     Color = ColorSequence.new({
@@ -4167,6 +4168,20 @@ end
 Tabs.Boss = Tabs:Create("头目", "swords")
 do
     local Tab = Tabs.Boss
+    local function travelToChristmasGym()
+        local char = Players.LocalPlayer.Character
+        local root = char and char:FindFirstChild("HumanoidRootPart")
+        if root then
+            root.CFrame = CFrame.new(-125.392456, 7.33249044, 409.885132, -0.784337163, -1.23872566e-08, 0.620334744, 4.03235489e-08, 1, 7.09528436e-08, -0.620334744, 8.06650533e-08, -0.784337163)
+            task.wait(0.1)
+        end
+        local Event = game:GetService("ReplicatedStorage"):WaitForChild("rEvents"):WaitForChild("areaTravelRemote")
+        Event:InvokeServer("travelToArea", workspace:WaitForChild("areaCircles"):WaitForChild("christmasGymCircle"))
+        task.wait(0.2)
+        local yesBtn = Players.LocalPlayer:WaitForChild("PlayerGui"):WaitForChild("gameGui"):WaitForChild("travelAreaNewMenu"):WaitForChild("Content"):WaitForChild("Buttons"):WaitForChild("yesButton")
+        firesignal(yesBtn.MouseButton1Click)
+        task.wait(0.5)
+    end
     local autoBossKill = false
     local autoBossThread = nil
     local cachedArena = nil
@@ -5808,6 +5823,300 @@ do
             end
         end
     })
+    local BossSelectSection = Tab:Section({
+        Title = "指定头目击杀",
+        Opened = true
+    })
+    local targetBossToggles = {}
+    local function getTargetBosses(targetName)
+        local result = {}
+        local all = findAliveBosses()
+        for _, info in ipairs(all) do
+            if info.name == targetName then
+                table.insert(result, info)
+            end
+        end
+        return result
+    end
+    local function attackTargetBoss(state, targetName, timeout)
+        local start = os.clock()
+        local hoverY = nil
+        while state.active and (os.clock() - start) < timeout do
+            local currentTargets = getTargetBosses(targetName)
+            local c, hum, r = getLocalCharacter()
+            if not c then
+                break
+            end
+            if #currentTargets > 0 then
+                hum.AutoRotate = false
+                local info = getNearestBoss(currentTargets, r.Position)
+                local ideal = getTopCFrame(info.root)
+                if ideal then
+                    local offsetXZ = Vector3.new(r.Position.X - ideal.Position.X, 0, r.Position.Z - ideal.Position.Z).Magnitude
+                    local offsetY = math.abs(r.Position.Y - ideal.Position.Y)
+                    if offsetXZ > 1 or offsetY > 2 then
+                        r.CFrame = ideal
+                        hoverY = ideal.Position.Y
+                    end
+                    if hoverY then
+                        local cf = r.CFrame
+                        r.CFrame = CFrame.new(cf.Position.X, hoverY, cf.Position.Z) * (ideal - ideal.Position)
+                        r.AssemblyLinearVelocity = Vector3.zero
+                        r.AssemblyAngularVelocity = Vector3.zero
+                    end
+                end
+                autoPunch(c, hum, info)
+            else
+                hum.AutoRotate = true
+                hoverY = nil
+                break
+            end
+            task.wait(0.05)
+        end
+        pcall(function()
+            local _, hum = getLocalCharacter()
+            if hum then
+                hum.AutoRotate = true
+            end
+        end)
+    end
+    local function claimBossChest()
+        local _, hum, r = getLocalCharacter()
+        if hum then
+            hum.AutoRotate = true
+        end
+        local safeCFrame = CFrame.new(-12.4676466, 32.9251251, -1246.85315, 0.188146308, 3.6376548e-08, -0.982141018, -9.79466819e-08, 1, 1.82746049e-08, 0.982141018, 9.27591586e-08, 0.188146308)
+        if r then
+            r.CFrame = safeCFrame
+        end
+        task.wait(0.2)
+        local bossChestFolder = workspace:FindFirstChild("BossChest")
+        if bossChestFolder then
+            local chestRoot = bossChestFolder:FindFirstChild("Root")
+            local prompt = chestRoot and chestRoot:FindFirstChild("bossChestPrompt")
+            if prompt and prompt:IsA("ProximityPrompt") then
+                for _ = 1, 15 do
+                    pcall(function()
+                        fireproximityprompt(prompt)
+                    end)
+                    task.wait(0.15)
+                end
+            end
+        end
+    end
+    local function runTargetBossLoop(state, targetName, mode, exclusive)
+        while state.active do
+            local char = getLocalCharacter()
+            if not char then
+                task.wait(1)
+            else
+                local targetBosses = getTargetBosses(targetName)
+                if #targetBosses > 0 then
+                    if mode == "rebirth" then
+                        local needTrain = getCurrentStrength() < TARGET_STRENGTH
+                        if needTrain then
+                            if exclusive then
+                                if not allEquipped(SWIFT_NAME) then
+                                    unequipAllPets()
+                                    task.wait(0.1)
+                                    equipAllPets(SWIFT_NAME)
+                                end
+                                ensureMounted()
+                                while state.active and getCurrentStrength() < TARGET_STRENGTH and #getTargetBosses(targetName) > 0 do
+                                    fastTrain40()
+                                    task.wait()
+                                end
+                            else
+                                ensureMounted()
+                                while state.active and getCurrentStrength() < TARGET_STRENGTH and #getTargetBosses(targetName) > 0 do
+                                    fastTrain40()
+                                    task.wait()
+                                end
+                            end
+                        end
+                        if state.active and #getTargetBosses(targetName) > 0 then
+                            task.wait(0.5)
+                            breakAllExercise()
+                            task.wait(0.3)
+                            attackTargetBoss(state, targetName, 300)
+                            if state.active then
+                                claimBossChest()
+                            end
+                        end
+                    else
+                        FastTrain.Stop()
+                        task.wait(0.5)
+                        leaveHallowedSquat()
+                        task.wait(0.3)
+                        attackTargetBoss(state, targetName, 300)
+                        if state.active then
+                            claimBossChest()
+                        end
+                    end
+                else
+                    if mode == "rebirth" then
+                        if exclusive then
+                            ensureMounted()
+                            while state.active and #getTargetBosses(targetName) == 0 do
+                                local player = Players.LocalPlayer
+                                local leaderstats = player:FindFirstChild("leaderstats")
+                                if leaderstats then
+                                    local strengthStat = leaderstats:FindFirstChild("Strength")
+                                    local rebirthsStat = leaderstats:FindFirstChild("Rebirths")
+                                    if strengthStat and rebirthsStat then
+                                        local currentReb = rebirthsStat.Value
+                                        local required = math.max(1, math.floor((10000 + 5000 * currentReb) * 0.5))
+                                        local currentStr = strengthStat.Value
+                                        local rEvents = ReplicatedStorage:WaitForChild("rEvents")
+                                        if currentStr < required then
+                                            if not allEquipped(SWIFT_NAME) then
+                                                unequipAllPets()
+                                                task.wait()
+                                                equipAllPets(SWIFT_NAME)
+                                            end
+                                            for _ = 1, 15 do
+                                                player.muscleEvent:FireServer("rep")
+                                            end
+                                        else
+                                            if not allEquipped(TRIBAL_NAME) then
+                                                unequipAllPets()
+                                                task.wait()
+                                                equipAllPets(TRIBAL_NAME)
+                                            end
+                                            if rEvents then
+                                                rEvents.rebirthRemote:InvokeServer("rebirthRequest")
+                                            end
+                                        end
+                                    end
+                                end
+                                task.wait()
+                            end
+                        else
+                            ensureMounted()
+                            while state.active and #getTargetBosses(targetName) == 0 do
+                                local player = Players.LocalPlayer
+                                local leaderstats = player:FindFirstChild("leaderstats")
+                                if leaderstats then
+                                    local strengthStat = leaderstats:FindFirstChild("Strength")
+                                    local rebirthsStat = leaderstats:FindFirstChild("Rebirths")
+                                    if strengthStat and rebirthsStat then
+                                        local currentReb = rebirthsStat.Value
+                                        local required = math.max(1, math.floor((10000 + 5000 * currentReb) * 0.5))
+                                        local currentStr = strengthStat.Value
+                                        local rEvents = ReplicatedStorage:WaitForChild("rEvents")
+                                        if currentStr < required then
+                                            for _ = 1, 15 do
+                                                player.muscleEvent:FireServer("rep")
+                                            end
+                                        else
+                                            if rEvents then
+                                                rEvents.rebirthRemote:InvokeServer("rebirthRequest")
+                                            end
+                                        end
+                                    end
+                                end
+                                task.wait()
+                            end
+                        end
+                    else
+                        ensureMountedHallowedSquat()
+                        FastTrain.Start()
+                        while state.active and #getTargetBosses(targetName) == 0 do
+                            task.wait()
+                        end
+                        FastTrain.Stop()
+                    end
+                end
+            end
+            task.wait(0.3)
+        end
+    end
+    local function stopOtherTargetBosses(selfEntry)
+        for _, entry in ipairs(targetBossToggles) do
+            if entry ~= selfEntry then
+                if entry.state then
+                    entry.state.active = false
+                end
+                if entry.toggle and entry.toggle.Set then
+                    pcall(function()
+                        entry.toggle:Set(false)
+                    end)
+                end
+            end
+        end
+    end
+    local function createBossTargetToggle(title, bossName, mode, exclusive)
+        local state = { active = false, thread = nil }
+        local entry = { state = state }
+        local toggle
+        toggle = BossSelectSection:Toggle({
+            Title = title,
+            Default = false,
+            Callback = function(val)
+                if val then
+                    stopOtherTargetBosses(entry)
+                    state.active = true
+                    if state.thread then
+                        pcall(task.cancel, state.thread)
+                        state.thread = nil
+                    end
+                    state.thread = task.spawn(function()
+                        runTargetBossLoop(state, bossName, mode, exclusive)
+                    end)
+                else
+                    state.active = false
+                    if state.thread then
+                        pcall(task.cancel, state.thread)
+                        state.thread = nil
+                    end
+                    pcall(function()
+                        local _, humanoid = getLocalCharacter()
+                        if humanoid then
+                            humanoid.AutoRotate = true
+                        end
+                    end)
+                    if mode == "train" then
+                        FastTrain.Stop()
+                        leaveHallowedSquat()
+                    elseif mode == "rebirth" then
+                        breakAllExercise()
+                    end
+                end
+            end
+        })
+        entry.toggle = toggle
+        table.insert(targetBossToggles, entry)
+        return entry
+    end
+    local bossNames = { "普通头目", "稀有头目", "史诗头目", "传奇头目", "神话头目", "彩虹头目" }
+    for _, bossName in ipairs(bossNames) do
+        createBossTargetToggle("自动击杀" .. bossName .. "+重生(包专属)", bossName, "rebirth", true)
+    end
+    BossSelectSection:Input({
+        Title = "自定义锻炼倍数",
+        Placeholder = "500",
+        Default = "500",
+        Callback = function(val)
+            FastTrain.SetRate(val)
+        end
+    })
+    for _, bossName in ipairs(bossNames) do
+        createBossTargetToggle("自动击杀" .. bossName .. "+力量(包专属)", bossName, "train", true)
+    end
+    for _, bossName in ipairs(bossNames) do
+        createBossTargetToggle("自动击杀" .. bossName .. "+重生", bossName, "rebirth", false)
+    end
+    BossSelectSection:Input({
+        Title = "自定义锻炼倍数",
+        Placeholder = "500",
+        Default = "500",
+        Callback = function(val)
+            FastTrain.SetRate(val)
+        end
+    })
+    for _, bossName in ipairs(bossNames) do
+        createBossTargetToggle("自动击杀" .. bossName .. "+力量", bossName, "train", false)
+    end
     local CHRISTMAS_BOSSES = {
         {
             key = "Cookie Crusher",
@@ -6171,6 +6480,9 @@ do
             Title = "自动击杀" .. entry.label,
             Default = false,
             Callback = function(state)
+                if state then
+                    travelToChristmasGym()
+                end
                 autoKill = state
                 if killThread then
                     pcall(function()
@@ -6266,13 +6578,13 @@ do
     end
     local SHOP_ITEMS = {
         { cn = "姜饼杠铃", en = "GingerbreadBarbell", price = 1000 },
-        { cn = "镀金姜饼长椅", en = "Gilded Gingerbread Bench", price = 2000 },
-        { cn = "肉桂能量奶昔", en = "Cinnamon Strength Shake", price = 1200 },
-        { cn = "节庆特性", en = "Festive Trait", price = 8000 },
-        { cn = "薄荷小狗", en = "Peppermint Pup", price = 4000 },
-        { cn = "糖梅凤凰", en = "Sugarplum Phoenix", price = 8000 },
-        { cn = "饼干碎屑光环", en = "Cookie Crumble Aura", price = 2000 },
-        { cn = "糖果之星晋阶光环", en = "Sugar Star Ascension Aura", price = 3500 },
+        { cn = "镀金姜饼长椅", en = "GildedGingerbreadBench", price = 2000 },
+        { cn = "肉桂能量奶昔", en = "CinnamonStrengthShake", price = 1200 },
+        { cn = "节庆特性", en = "FestiveTrait", price = 8000 },
+        { cn = "薄荷小狗", en = "PeppermintPup", price = 4000 },
+        { cn = "糖梅凤凰", en = "SugarplumPhoenix", price = 8000 },
+        { cn = "饼干碎屑光环", en = "CookieCrumbleAura", price = 2000 },
+        { cn = "糖果之星晋阶光环", en = "SugarStarAscensionAura", price = 3500 },
     }
     local shopNames = {}
     local shopMap = {}
@@ -6353,11 +6665,9 @@ do
                                             local cur = getCandyCanes()
                                             if cur >= info.price then
                                                 Event:InvokeServer(info.en)
-                                                task.wait(0.25)
+                                                task.wait(0.3)
                                                 local after = getCandyCanes()
                                                 if after < cur then
-                                                    ownedShop[info.en] = true
-                                                else
                                                     ownedShop[info.en] = true
                                                 end
                                                 task.wait(0.15)
@@ -7702,7 +8012,7 @@ do
         {"丛林健身房", CFrame.new(-8685.62, 6.81, 2392.32)},
         {"工业健身房", CFrame.new(-5563.23389, 60.4064407, 4942.44482, -4.14692796e-14, -2.55242618e-08, -1, -7.53453051e-08, 1, -2.55242618e-08, 1, 7.53453051e-08, -4.33924137e-14)},
         {"零度健身房", CFrame.new(-5400, 46.8623886, 10622, 1.45993532e-14, 3.48852431e-08, -1, -4.22328803e-08, 1, 3.48852431e-08, 1, 4.22328803e-08, 1.60726569e-14)},
-        {"圣诞健身房", CFrame.new(-20000, 148.17276, -19930, -1, 9.8214139e-09, 2.7255013e-14, 9.8214139e-09, 1, 8.3461039e-08, -2.64353071e-14, 8.3461039e-08, -1)},
+        {"圣诞健身房", CFrame.new(-125.392456, 7.33249044, 409.885132, -0.784337163, -1.23872566e-08, 0.620334744, 4.03235489e-08, 1, 7.09528436e-08, -0.620334744, 8.06650533e-08, -0.784337163)},
         {"转盘岛", CFrame.new(1952.09, 1.86, 6180.28)},
         {"熔岩争斗", CFrame.new(4472.61, 119.96, -8849.90)},
         {"沙漠争斗", CFrame.new(987.70, 17.23, -7440.26)},
@@ -7711,8 +8021,16 @@ do
     for _, p in ipairs(points) do
         Tab:Button({ Title = p[1], Callback = function()
             local char = Players.LocalPlayer.Character
-            if char and char:FindFirstChild("HumanoidRootPart") then
-                char.HumanoidRootPart.CFrame = p[2]
+            local root = char and char:FindFirstChild("HumanoidRootPart")
+            if not root then return end
+            root.CFrame = p[2]
+            if p[1] == "圣诞健身房" then
+                task.wait(0.1)
+                local rEvents = game:GetService("ReplicatedStorage"):WaitForChild("rEvents")
+                rEvents:WaitForChild("areaTravelRemote"):InvokeServer("travelToArea", workspace:WaitForChild("areaCircles"):WaitForChild("christmasGymCircle"))
+                task.wait(0.2)
+                local yesBtn = Players.LocalPlayer:WaitForChild("PlayerGui"):WaitForChild("gameGui"):WaitForChild("travelAreaNewMenu"):WaitForChild("Content"):WaitForChild("Buttons"):WaitForChild("yesButton")
+                firesignal(yesBtn.MouseButton1Click)
             end
         end })
     end
