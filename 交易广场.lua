@@ -43,7 +43,7 @@ Window:EditOpenButton({
 })
 Window.ToggleKey = Enum.KeyCode.RightShift
 local GameTag = Window:Tag({
-    Title = "",
+    Title = "交易广场",
     Color = Color3.fromRGB(255, 255, 0),
     Radius = 12
 })
