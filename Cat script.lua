@@ -76,6 +76,9 @@ elseif currentPlaceId == 3956818381 then
 elseif currentPlaceId == 3101667897 then
     gameName = "极速传奇"
     scriptUrl = "https://raw.githubusercontent.com/maotiandi/Cat-script/refs/heads/main/%E7%8C%AB%E8%84%9A%E6%9C%AC-%E6%9E%81%E9%80%9F%E4%BC%A0%E5%A5%87.lua"
+elseif currentPlaceId == 128961042655020 then
+    gameName = "交易广场"
+    scriptUrl = "https://raw.githubusercontent.com/maotiandi/Cat-script/refs/heads/main/%E4%BA%A4%E6%98%93%E5%B9%BF%E5%9C%BA.lua"
 else
     game:GetService("StarterGui"):SetCore("SendNotification", {
         Title = "该服务器还为制作\n若需要请联系作者\n作者QQ:3931554043",
